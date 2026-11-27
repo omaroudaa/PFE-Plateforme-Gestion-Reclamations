@@ -1,0 +1,33 @@
+<div class="chat-panel">
+
+  <div class="chat-header">
+    <span class="title">TT Assistant 🤖</span>
+    <button (click)="closeSession()">✖</button>
+  </div>
+
+  <!-- ✅ #chatBody ajouté ici -->
+  <div class="chat-body" #chatBody>
+
+    <div *ngFor="let m of messages"
+         [ngClass]="m.sender === 'user' ? 'user-msg' : 'bot-msg'">
+      {{ m.text }}
+    </div>
+
+  </div>
+
+  <div class="chat-footer">
+    <textarea
+      #textArea
+      rows="1"
+      placeholder="Tapez votre message..."
+      [(ngModel)]="msg"
+      (input)="autoResize(textArea)"
+      (keyup.enter)="chat(); $event.preventDefault()"
+    ></textarea>
+
+    <button class="send-btn-circle" (click)="chat()">
+      ➤
+    </button>
+  </div>
+
+</div>

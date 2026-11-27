@@ -1,0 +1,71 @@
+<!-- Cards gestion -->
+<div class="cards-2 mt-5">
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title"><i class="bi bi-people"></i> Gestion Clients</div>
+      <div class="card-sub">Créer, modifier, suspendre, supprimer</div>
+    </div>
+    <div class="card-actions">
+      <button class="primary" type="button" routerLink="/admin-home/gestion-client">
+        <i class="bi bi-arrow-right"></i> Ouvrir
+      </button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title"><i class="bi bi-headset"></i> Gestion Agents</div>
+      <div class="card-sub">Affectations, services, activation</div>
+    </div>
+    <div class="card-actions">
+      <button class="primary" type="button" routerLink="/admin-home/gestion-agent">
+        <i class="bi bi-arrow-right"></i> Ouvrir
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Stats rapides -->
+<div class="mid-stats">
+
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title"><i class="bi bi-person-check"></i> Comptes par statut</div>
+      <div class="card-sub"> Clients + Agents + Admins </div>
+    </div>
+    <div class="bars bars-lg">
+      <div class="bar-row" *ngFor="let s of accountsStats">
+        <span class="label">{{ s.label }}</span>
+        <div class="bar">
+          <div [class]="'fill ' + s.key" [style.width.%]="s.percent"></div>
+        </div>
+        <b class="val">{{ s.count }}</b>
+      </div>
+    </div>
+    <div class="note">
+      <i class="bi bi-info-circle"></i>
+      Indicateur simple basé sur les comptes clients/agents.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title"><i class="bi bi-diagram-3"></i> Agents par service</div>
+      <div class="card-sub">Répartition </div>
+    </div>
+    <div class="bars bars-lg">
+      <div class="bar-row" *ngFor="let srv of agentsByServiceStats">
+        <span class="label">{{ srv.label }}</span>
+        <div class="bar">
+          <div class="fill cat" [style.width.%]="srv.percent"></div>
+        </div>
+        <b class="val">{{ srv.count }}</b>
+      </div>
+    </div>
+    <div class="note">
+      <i class="bi bi-lightning-charge"></i>
+      Utile pour équilibrer la charge entre services.
+    </div>
+  </div>
+
+</div>

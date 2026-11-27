@@ -1,0 +1,312 @@
+<div class="toolbar">
+  <div class="search">
+    <i class="bi bi-search"></i>
+    <input [(ngModel)]="qClients" placeholder="Rechercher (nom, email, CIN)..." />
+    <select [(ngModel)]="clientStatus">
+      <option value="TOUS">Statut : Tous</option>
+      <option value="ACTIF">Actif</option>
+      <option value="SUSPENDUE">Suspendu</option>
+    </select>
+  </div>
+
+  <button class="primary" type="button" (click)="openCreateClient()">
+    <i class="bi bi-person-plus"></i> Nouveau client
+  </button>
+</div>
+
+<div class="card table-card">
+  <div class="card-head">
+    <div class="card-title">
+      <i class="bi bi-people"></i> Comptes clients
+    </div>
+    <div class="card-sub">{{ filteredClients.length }} résultat(s)</div>
+  </div>
+
+  <div class="table-wrap">
+    <table class="tt-table">
+      <thead>
+        <tr>
+          <th>Nom complet</th>
+          <th>Numéro TT</th>
+          <th>Email</th>
+          <th>CIN</th>
+          <th>Statut</th>
+          <th>Âge</th>
+          <th>Adresse</th>
+          <th></th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let c of filteredClients">
+          <td class="t-strong">{{ c.nom }} {{ c.prenom }}</td>
+          <td class="mono">{{ c.numero }}</td>
+          <td class="mono">{{ c.email }}</td>
+          <td class="mono">{{ c.cin }}</td>
+          <td>
+            <span class="badge"
+              [class.b-ok]="c.statut === 'ACTIF'"
+              [class.b-warn]="c.statut === 'SUSPENDUE'">
+              {{ c.statut }}
+            </span>
+          </td>
+          <td class="mono">{{ c.age }}</td>
+          <td class="mono">{{ c.adresse }}</td>
+          <td class="actions">
+            <button class="mini-btn" type="button" (click)="openEditClient(c)">
+              <i class="bi bi-pencil"></i> Modifier
+            </button>
+            <button class="mini-btn danger" type="button" (click)="deleteClient(c)">
+              <i class="bi bi-trash"></i>
+            </button>
+          </td>
+        </tr>
+
+        <tr *ngIf="filteredClients.length === 0">
+          <td colspan="8" class="empty">Aucun client trouvé.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ===================== -->
+<!-- MODAL CREATE CLIENT   -->
+<!-- ===================== -->
+<div class="tt-backdrop" *ngIf="clientModalOpen && !editingClient" (click)="onBackdropClick($event)">
+  <div class="tt-modal" (click)="$event.stopPropagation()">
+
+    <!-- HEADER -->
+    <div class="tt-modal-head">
+      <div class="tt-modal-title">
+        <i class="bi bi-person-plus"></i> Nouveau client
+      </div>
+      <button class="icon-x" type="button" (click)="closeModal()">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <!-- BODY -->
+    <div class="tt-modal-body">
+
+      <form #f="ngForm">
+
+        <div class="tt-row">
+
+          <!-- NUMERO -->
+          <div class="tt-col">
+            <label>Numéro TT</label>
+            <input
+              [(ngModel)]="clientForm.numero"
+              name="numero"
+              required
+              pattern="^[0-9]{8}$"
+              #numero="ngModel"
+            />
+            <small class="error" *ngIf="numero.invalid && numero.touched">
+              Numéro invalide (8 chiffres)
+            </small>
+          </div>
+
+          <!-- NOM -->
+          <div class="tt-col">
+            <label>Nom</label>
+            <input
+              [(ngModel)]="clientForm.nom"
+              name="nom"
+              required
+              minlength="2"
+              #nom="ngModel"
+            />
+            <small class="error" *ngIf="nom.invalid && nom.touched">
+              Nom invalide
+            </small>
+          </div>
+
+          <!-- PRENOM -->
+          <div class="tt-col">
+            <label>Prénom</label>
+            <input
+              [(ngModel)]="clientForm.prenom"
+              name="prenom"
+              required
+              minlength="2"
+              #prenom="ngModel"
+            />
+            <small class="error" *ngIf="prenom.invalid && prenom.touched">
+              Prénom invalide
+            </small>
+          </div>
+
+        </div>
+
+        <div class="tt-row">
+
+          <!-- AGE -->
+          <div class="tt-col">
+            <label>Âge</label>
+            <input
+              [(ngModel)]="clientForm.age"
+              name="age"
+              type="number"
+              min="1"
+              required
+              #age="ngModel"
+            />
+            <small class="error" *ngIf="age.invalid && age.touched">
+              Âge invalide
+            </small>
+          </div>
+
+          <!-- CIN -->
+          <div class="tt-col">
+            <label>CIN</label>
+            <input
+              [(ngModel)]="clientForm.cin"
+              name="cin"
+              required
+              pattern="^[0-9]{8}$"
+              #cin="ngModel"
+            />
+            <small class="error" *ngIf="cin.invalid && cin.touched">
+              CIN invalide (8 chiffres)
+            </small>
+          </div>
+
+        </div>
+
+        <!-- ADRESSE -->
+        <div class="tt-col">
+          <label>Adresse</label>
+          <input
+            [(ngModel)]="clientForm.adresse"
+            name="adresse"
+            required
+            #adresse="ngModel"
+          />
+          <small class="error" *ngIf="adresse.invalid && adresse.touched">
+            Adresse obligatoire
+          </small>
+        </div>
+
+        <!-- EMAIL -->
+        <div class="tt-col">
+          <label>Email</label>
+          <input
+            [(ngModel)]="clientForm.email"
+            name="email"
+            type="email"
+            required
+            #email="ngModel"
+          />
+          <small class="error" *ngIf="email.invalid && email.touched">
+            Email invalide
+          </small>
+        </div>
+
+        <!-- STATUT -->
+        <div class="tt-col">
+          <label>Statut</label>
+          <select
+            [(ngModel)]="clientForm.statut"
+            name="statut"
+            required
+            #statut="ngModel"
+          >
+            <option value="">-- Choisir --</option>
+            <option value="ACTIF">ACTIF</option>
+            <option value="SUSPENDUE">SUSPENDUE</option>
+          </select>
+          <small class="error" *ngIf="statut.invalid && statut.touched">
+            Statut obligatoire
+          </small>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="tt-modal-foot">
+          <button class="ghost" type="button" (click)="closeModal()">
+            Annuler
+          </button>
+
+          <button
+            class="primary"
+            type="button"
+            (click)="createClient()"
+            [disabled]="!f.valid"
+          >
+            <i class="bi bi-save"></i> Créer
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+</div>
+<!-- ===================== -->
+<!-- MODAL EDIT CLIENT     -->
+<!-- ===================== -->
+<div class="tt-backdrop" *ngIf="clientModalOpen && editingClient" (click)="onBackdropClick($event)">
+  <div class="tt-modal" (click)="$event.stopPropagation()">
+
+    <!-- HEADER -->
+    <div class="tt-modal-head">
+      <div class="tt-modal-title">
+        <i class="bi bi-pencil"></i> Modifier client
+      </div>
+      <button class="icon-x" type="button" (click)="closeModal()">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <!-- BODY -->
+    <div class="tt-modal-body">
+
+      <div class="tt-row">
+        <div class="tt-col">
+          <label>Nom</label>
+          <input [(ngModel)]="clientForm.nom" />
+        </div>
+
+        <div class="tt-col">
+          <label>Prénom</label>
+          <input [(ngModel)]="clientForm.prenom" />
+        </div>
+      </div>
+
+      <div class="tt-col">
+        <label>Email</label>
+        <input [(ngModel)]="clientForm.email" type="email" />
+      </div>
+
+      <div class="tt-col">
+        <label>Adresse</label>
+        <input [(ngModel)]="clientForm.adresse" />
+      </div>
+
+      <div class="tt-row">
+        <div class="tt-col">
+          <label>Statut</label>
+          <select [(ngModel)]="clientForm.statut">
+            <option value="ACTIF">ACTIF</option>
+            <option value="SUSPENDUE">SUSPENDUE</option>
+          </select>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="tt-modal-foot">
+      <button class="ghost" type="button" (click)="closeModal()">
+        Annuler
+      </button>
+
+      <button class="primary" type="button" (click)="updateClient()">
+        <i class="bi bi-save"></i> Enregistrer
+      </button>
+    </div>
+
+  </div>
+</div>

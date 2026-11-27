@@ -1,0 +1,108 @@
+/* Container général */
+.suivre-container {
+    margin-top: 60px;
+    max-width: 900px;
+}
+
+/* Carte recherche */
+.search-card {
+    border-radius: 18px;
+    padding: 20px;
+}
+
+.title { font-weight: 600; }
+.subtitle { font-size: 15px; }
+
+.search-input { margin-top: 25px; }
+.search-input input { border-left: 0; }
+.search-input .input-group-text { background: white; }
+
+/* Carte résultat */
+.details-card {
+    border-radius: 18px;
+    animation: fadeIn 0.4s ease;
+    overflow: hidden;
+}
+
+.card-header {
+    background: linear-gradient(45deg, #4a6cf7, #6f42c1);
+    color: white;
+    padding: 15px 20px;
+    border-top-left-radius: 18px;
+    border-top-right-radius: 18px;
+}
+
+/* --- STYLE DES 4 ELEMENTS (DASHBOARD GRID) --- */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: #e9ecef; /* Couleur de la ligne de séparation */
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.grid-box {
+    background: #ffffff;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.box-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f0f2ff;
+    border-radius: 10px;
+    color: #4a6cf7;
+    font-size: 20px;
+}
+
+.box-content label {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #adb5bd;
+    margin-bottom: 2px;
+    letter-spacing: 0.5px;
+}
+
+.box-content p {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+    color: #2d3436;
+}
+
+/* Style spécifique pour le badge dans la grille */
+.status-box span {
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Message info */
+.info-message {
+    font-size: 15px;
+    border-radius: 10px;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive mobile */
+@media (max-width: 768px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}

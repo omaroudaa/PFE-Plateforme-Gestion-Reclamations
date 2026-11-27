@@ -1,0 +1,47 @@
+<div class="logs-container">
+
+  <h2 class="logs-title">
+    <i class="bi bi-journal-text"></i> Journal d'activité
+  </h2>
+
+  <!-- Chargement -->
+  <div *ngIf="loading" class="loading">
+    Chargement des logs...
+  </div>
+
+  <!-- Tableau -->
+  <div *ngIf="!loading">
+
+    <div *ngIf="logs.length === 0" class="empty">
+      Aucun log disponible.
+    </div>
+
+    <table *ngIf="logs.length > 0" class="logs-table">
+      <thead>
+        <tr>
+          <th>Date / Heure</th>
+          <th>Acteur</th>
+          <th>Action</th>
+          <th>Entité</th>
+          <th>Détails</th>
+          <th>IP</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let log of logs">
+          <td>{{ log.dateHeure | date: 'dd/MM/yyyy HH:mm:ss' }}</td>
+          <td>{{ log.adminEmail }}</td>
+          <td>
+            <span [class]="'badge ' + getBadgeClass(log.action)">
+              {{ log.action }}
+            </span>
+          </td>
+          <td>{{ log.entite }}</td>
+          <td>{{ log.details }}</td>
+          <td>{{ log.ipAddress }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+</div>

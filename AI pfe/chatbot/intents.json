@@ -1,0 +1,412 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "type": "simple",
+      "patterns": [
+        "Hi", "Hello", "Hey", "Yo", "Salut", "Coucou",
+        "Bon matin", "Bon après-midi", "Bonsoir",
+        "Hello there", "Hey there", "Hi there",
+        "How are you", "How are you doing",
+        "What's up", "What's going on",
+        "Est-ce que quelqu'un est là ?",
+        "Y a-t-il quelqu'un ?",
+        "Allô", "Bonjour tout le monde"
+      ],
+      "responses": [
+        "👋 Bonjour ! Bienvenue chez TT Assistant, comment puis-je vous aider ?",
+        "😊 Bonjour ! Je suis TT Assistant, ravi de vous accueillir !",
+        "👋 Salut ! Je suis là pour vous aider. Que puis-je faire pour vous ?"
+      ]
+    },
+    {
+      "tag": "goodbye",
+      "type": "simple",
+      "patterns": [
+        "Bye", "Goodbye", "See you", "See you later", "Cya",
+        "Au revoir", "À plus", "Je dois y aller",
+        "À la prochaine", "Je m'en vais",
+        "Bonne journée", "Bonne soirée",
+        "Gotta go", "I have to go",
+        "À bientôt", "Merci au revoir"
+      ],
+      "responses": [
+        "👋 Au revoir ! N'hésitez pas à revenir si vous avez besoin d'aide 😊",
+        "🙏 À bientôt ! Bonne journée !",
+        "😊 Avec plaisir ! À la prochaine !"
+      ]
+    },
+    {
+      "tag": "suivi",
+      "type": "flow",
+      "patterns": [
+        "Je veux suivre ma réclamation",
+        "Quel est le statut de ma demande ?",
+        "Où en est ma réclamation ?",
+        "Je veux savoir l'état de ma réclamation",
+        "Suivre ma demande",
+        "Statut de ma réclamation",
+        "Ma réclamation a-t-elle été traitée ?",
+        "Je veux vérifier ma réclamation",
+        "Avez-vous traité mon problème ?",
+        "Quand sera résolue ma réclamation ?",
+        "J'ai déjà déposé une réclamation",
+        "Je veux le suivi de mon dossier",
+        "Voir l'état de mon dossier",
+        "Mon dossier a-t-il avancé ?",
+        "Est-ce que ma réclamation est en cours ?",
+        "Vérifier le suivi de ma plainte"
+      ],
+      "responses": [
+        "🔍 Bien sûr ! Veuillez me fournir votre référence de réclamation (format : REC-XXXXXX).",
+        "📋 Je vais vérifier ça pour vous. Donnez-moi votre référence (ex: REC-123456).",
+        "🔎 Pour suivre votre réclamation, merci de saisir votre référence (format : REC-XXXXXX)."
+      ]
+    },
+    {
+      "tag": "reclamer",
+      "type": "flow",
+      "patterns": [
+        "Je veux déposer une réclamation",
+        "Je veux faire une réclamation",
+        "Je veux soumettre une réclamation",
+        "Je veux enregistrer une réclamation",
+        "Je veux créer une réclamation",
+        "Je veux ouvrir une réclamation",
+        "Je veux porter une réclamation",
+        "Je veux signaler un problème",
+        "Je veux signaler une panne",
+        "Je veux signaler un dysfonctionnement",
+        "Je voudrais déposer une réclamation",
+        "Je voudrais signaler un problème",
+        "Je voudrais faire une réclamation",
+        "Je souhaite déposer une réclamation",
+        "Je souhaite signaler un problème",
+        "Je souhaite faire une réclamation",
+        "Je dois déposer une réclamation",
+        "Je dois signaler un problème",
+        "Déposer une réclamation",
+        "Faire une réclamation",
+        "Signaler un problème",
+        "Signaler une panne",
+        "Soumettre une réclamation",
+        "Enregistrer une réclamation",
+        "Créer une réclamation",
+        "Ouvrir une réclamation",
+        "Ouvrir un dossier de réclamation",
+        "Nouvelle réclamation",
+        "Ajouter une réclamation",
+        "Déposer un dossier",
+        "Faire une plainte",
+        "Déposer une plainte",
+        "Signaler une plainte"
+      ],
+      "responses": []
+    },
+    {
+      "tag": "help",
+      "type": "simple",
+      "patterns": [
+        "Can you help me",
+        "What can you do",
+        "J'ai besoin d'aide",
+        "Peux-tu m'aider ?",
+        "Aide-moi",
+        "Que sais-tu faire ?",
+        "Puis-je te poser une question ?",
+        "Puis-je te parler ?",
+        "Est-ce que tu peux faire quelque chose ?",
+        "Quels sont tes services ?",
+        "Tu peux faire quoi pour moi ?",
+        "Comment tu peux m'aider ?",
+        "Qu'est-ce que tu proposes ?",
+        "Dis-moi ce que tu sais faire",
+        "Quelles sont tes fonctionnalités ?",
+        "C'est quoi tes capacités ?",
+        "Tu gères quoi ?",
+        "Comment ça fonctionne ?"
+      ],
+      "responses": [
+        "🤖 Je peux vous aider avec :\n\n📋 Déposer une réclamation\n🔍 Suivre une réclamation existante\n📱 Vous informer sur les offres et forfaits TT\n\nQue souhaitez-vous faire ?",
+        "😊 Voici ce que je peux faire pour vous :\n\n📋 Déposer une réclamation\n🔍 Suivre une réclamation\n📱 Informer sur les offres TT\n\nComment puis-je vous aider ?"
+      ]
+    },
+    {
+      "tag": "a_propos",
+      "type": "simple",
+      "patterns": [
+        "Qui es-tu ?", "Que fais-tu ?", "Tu es qui ?",
+        "Parle-moi de toi", "Tu sers à quoi ?",
+        "T'es un bot ?", "C'est quoi ton rôle ?",
+        "Explique-moi ce que tu fais",
+        "Tu es un robot ?", "Tu es humain ?",
+        "C'est quoi TT Assistant ?",
+        "Comment tu t'appelles ?"
+      ],
+      "responses": [
+        "🤖 Je suis TT Assistant, votre assistant virtuel créé par Tunisie Telecom !\n\nJe suis là pour vous aider à déposer vos réclamations, suivre vos dossiers et répondre à vos questions sur nos offres 😊"
+      ]
+    },
+    {
+      "tag": "merci",
+      "type": "simple",
+      "patterns": [
+        "Merci", "Merci beaucoup", "Merci bien", "Je te remercie",
+        "C'est gentil", "Thanks", "Thank you",
+        "Merci infiniment", "Merci à toi", "Thanks a lot",
+        "Je suis reconnaissant", "Bravo", "Bien joué",
+        "Tu as bien répondu", "Trop fort", "Tu es intelligent",
+        "Tu es malin", "Tu es génial", "Tu es super",
+        "Tu es top", "Tu assures !", "Parfait merci",
+        "Nickel", "Excellent"
+      ],
+      "responses": [
+        "😊 Avec plaisir ! N'hésitez pas si vous avez d'autres questions.",
+        "🙏 De rien ! Je suis là pour vous aider.",
+        "😄 Merci à vous ! C'est un plaisir de vous aider.",
+        "✨ Content d'avoir pu vous aider ! Bonne journée 😊"
+      ]
+    },
+    {
+      "tag": "forfaits_internet_mobile",
+      "type": "simple",
+      "patterns": [
+        "Quels sont vos forfaits internet mobile ?",
+        "Je veux un forfait data",
+        "Quelles sont vos offres data ?",
+        "Forfait internet mobile TT",
+        "Combien coûte un forfait internet ?",
+        "Je cherche un forfait data pas cher",
+        "Quels forfaits internet proposez-vous ?",
+        "Donnez-moi les offres internet mobile",
+        "Je veux de l'internet sur mon mobile",
+        "C'est quoi vos offres internet ?",
+        "Quels sont les prix des forfaits data ?",
+        "Je veux naviguer sur internet depuis mon téléphone",
+        "Vous avez des forfaits 4G ou 5G ?",
+        "Quel forfait internet est le moins cher ?"
+      ],
+      "responses": [
+        "📱 Voici nos forfaits Internet Mobile :\n\n🔹 100 Mo – idéal petit budget\n🔹 1,5 Go – usage modéré\n🔹 4 Go → à partir de 10 DT\n🔹 Grands volumes : jusqu'à 100 Go\n\n✅ Compatibles 5G / 4G / 3G\n💳 Remise de 10% avec paiement bancaire\n📲 Activation via *140# ou l'app MY TT\n\n🌐 Pour plus de détails : tunisietelecom.tn ou appelez le 📞 1298"
+      ]
+    },
+    {
+      "tag": "forfait_ohmega",
+      "type": "simple",
+      "patterns": [
+        "C'est quoi OH Mega ?",
+        "Forfait OH Méga",
+        "Je veux un forfait avec appels et internet",
+        "Forfait voix et data",
+        "Offre OH Mega TT",
+        "Forfait combiné appels et internet",
+        "Je veux appeler et avoir internet",
+        "Je veux un forfait tout en un",
+        "Vous avez un forfait avec des heures d'appel et de la data ?",
+        "Je cherche un forfait appels + internet",
+        "C'est quoi OH Méga TT ?",
+        "Quel forfait combine appels et data ?"
+      ],
+      "responses": [
+        "📦 L'offre OH!Méga combine internet mobile et appels voix, parfaite pour tout usage !\n\n🔹 7 Go + 1H voix\n🔹 10 Go + 2H voix\n🔹 30 Go + 2H voix\n🔹 35 Go + 4H voix\n🔹 90 Go + 10H voix\n🔹 110 Go + 35H voix\n🔹 200 Go + 50H voix\n\n📞 Tarif hors forfait : 50 millimes/min\n✅ Compatible 5G / 4G / 3G\n📲 Disponible sur MY TT ou en Espace TT 😊"
+      ]
+    },
+    {
+      "tag": "forfait_ohlavoix",
+      "type": "simple",
+      "patterns": [
+        "Forfait OH La Voix",
+        "Je veux beaucoup d'heures d'appel",
+        "Forfait avec beaucoup de minutes",
+        "Offre voix TT",
+        "Je téléphone beaucoup je veux un bon forfait",
+        "Forfait appels illimités",
+        "Combien d'heures d'appel puis-je avoir ?",
+        "Je passe beaucoup d'appels, qu'est-ce que vous proposez ?",
+        "Quel forfait est fait pour téléphoner souvent ?",
+        "Je veux un forfait avec un maximum d'heures",
+        "Vous avez des forfaits pour les grands consommateurs d'appels ?",
+        "Je cherche un forfait économique pour appeler"
+      ],
+      "responses": [
+        "📞 L'offre OH!La Voix est faite pour vous si vous aimez appeler !\n\n🔹 8H voix + 1 Go → à partir de 20 DT\n🔹 12H voix + 2 Go\n🔹 15H voix + 3 Go\n🔹 20H voix + 5 Go\n🔹 45H voix + 7 Go\n🔹 70H voix + 8 Go\n🔹 90H voix + 29 Go\n\n✅ Meilleur tarif/minute hors forfait du marché !\n📲 Disponible sur eshop.tunisietelecom.tn 😊"
+      ]
+    },
+    {
+      "tag": "jaweknet",
+      "type": "simple",
+      "patterns": [
+        "C'est quoi JAWEKNET ?",
+        "Je veux personnaliser mon forfait",
+        "Forfait sur mesure TT",
+        "Créer mon propre forfait",
+        "Forfait personnalisé",
+        "Je veux choisir mon volume data",
+        "Comment composer mon forfait ?",
+        "Je veux un forfait adapté à mes besoins",
+        "Peut-on créer un forfait personnalisé chez TT ?",
+        "Comment faire mon propre forfait ?",
+        "Je veux choisir ma data et mes minutes moi-même",
+        "Y a-t-il un simulateur de forfait chez TT ?"
+      ],
+      "responses": [
+        "✨ JAWEKNET c'est le simulateur de forfait personnalisé de TT — faites votre forfait sur mesure !\n\n📲 Accessible via l'app MY TT\n🔹 Choisissez entre 50 Mo et 40 Go de data\n🔹 Combinez internet + appels selon votre budget\n💰 Jusqu'à 30% de réduction sur les appels\n💰 5% de réduction sur l'internet mobile\n\n📥 Téléchargez MY TT et créez votre forfait idéal dès maintenant ! 😊"
+      ]
+    },
+    {
+      "tag": "activation_forfait",
+      "type": "simple",
+      "patterns": [
+        "Comment activer un forfait ?",
+        "Comment souscrire à un forfait ?",
+        "Comment acheter un forfait TT ?",
+        "Je veux activer mon forfait",
+        "Comment s'abonner à un forfait ?",
+        "Où acheter un forfait ?",
+        "Comment je fais pour avoir un forfait ?",
+        "Quelle est la procédure pour activer un forfait ?",
+        "Je ne sais pas comment activer mon forfait",
+        "C'est quoi les étapes pour souscrire ?",
+        "Je veux m'abonner comment faire ?"
+      ],
+      "responses": [
+        "📲 Activer votre forfait est très simple ! Voici comment faire :\n\n1️⃣ Composez *140# depuis votre mobile\n2️⃣ Via l'application MY TT\n3️⃣ Sur le portail web tunisietelecom.tn\n4️⃣ Dans l'Espace TT le plus proche de chez vous\n\n💳 Astuce : payez par carte bancaire pour bénéficier d'une remise de 10% ! 🎉"
+      ]
+    },
+    {
+      "tag": "fibre_rapido",
+      "type": "simple",
+      "patterns": [
+        "C'est quoi la fibre Rapido ?",
+        "Offre fibre optique TT",
+        "Internet très haut débit fixe",
+        "Je veux la fibre chez moi",
+        "Fibre optique Tunisie Telecom",
+        "Connexion illimitée fixe",
+        "Internet fixe haut débit",
+        "Offre Rapido TT",
+        "Vous avez la fibre optique ?",
+        "C'est quoi votre offre fibre ?",
+        "Je cherche une connexion rapide chez moi",
+        "Vous proposez l'internet très haut débit ?",
+        "Quelle est votre meilleure offre internet fixe ?",
+        "Je veux une connexion illimitée à la maison",
+        "Je veux s'avoir plus sur le fibre Rapido TT"
+      ],
+      "responses": [
+        "🔥 La Fibre RAPIDO c'est le très haut débit fixe de TT — ultra rapide et illimité !\n\n⚡ Débit : jusqu'à 1 Gbps\n♾️ Connexion illimitée 24h/24, 7j/7\n📞 Ligne fixe hybride incluse avec possibilité de recharge\n🌍 Appels internationaux disponibles\n\n📍 Disponible dans les zones couvertes par le réseau THD\n👉 Rendez-vous dans l'Espace TT le plus proche ou appelez le 📞 1298 pour vérifier votre éligibilité !"
+      ]
+    },
+    {
+      "tag": "box_5g",
+      "type": "simple",
+      "patterns": [
+        "C'est quoi la BOX 5G ?",
+        "BOX 5G TT",
+        "Internet maison sans fil",
+        "Internet fixe 5G",
+        "Alternative à la fibre",
+        "Je n'ai pas la fibre chez moi",
+        "Internet haut débit à domicile",
+        "FWA Tunisie Telecom",
+        "Vous avez une box internet ?",
+        "Je cherche internet à la maison sans câble",
+        "C'est quoi votre offre box ?",
+        "J'habite dans une zone sans fibre, vous avez une solution ?",
+        "Je veux internet chez moi sans installation de câble",
+        "Quelle est votre offre internet sans fil à domicile ?"
+      ],
+      "responses": [
+        "🏠 La BOX 5G TT est la solution internet parfaite à domicile — sans câble, sans contrainte !\n\n📶 Technologie FWA (Fixed Wireless Access)\n⚡ Débits : de 30 à 100 Mb/s\n📅 Engagement flexible : 12 à 36 mois\n🔒 Options disponibles : contrôle parental, IP fixe\n✅ Idéale si vous n'avez pas accès à la fibre ou au VDSL\n\n📞 Appelez le 1298 pour vérifier votre éligibilité dès aujourd'hui ! 😊"
+      ]
+    },
+    {
+      "tag": "offre_waffi",
+      "type": "simple",
+      "patterns": [
+        "C'est quoi WAFFI ?",
+        "Offre WAFFI TT",
+        "Offre familiale Tunisie Telecom",
+        "Internet fixe et mobile ensemble",
+        "Forfait famille TT",
+        "Je veux internet maison et mobile",
+        "Offre combinée fixe mobile",
+        "Vous avez une offre pour toute la famille ?",
+        "Je veux un seul abonnement pour internet et mobile",
+        "C'est quoi votre offre famille ?",
+        "Je cherche un forfait qui couvre internet maison et mobile",
+        "Peut-on avoir internet fixe et mobile dans un seul forfait ?"
+      ],
+      "responses": [
+        "👨‍👩‍👧 WAFFI c'est l'offre familiale par excellence de TT — internet partout, tout le temps !\n\n✅ Internet à la maison ET en déplacement\n✅ Communications voix fixe et mobile incluses\n⚡ Débit internet : 30 Mb/s\n💰 À partir de 54,9 DT/mois seulement\n\n📲 Disponible sur eshop.tunisietelecom.tn ou en Espace TT 😊"
+      ]
+    },
+    {
+      "tag": "forfix",
+      "type": "simple",
+      "patterns": [
+        "C'est quoi ForFIX ?",
+        "Forfait téléphone fixe",
+        "Appels illimités depuis fixe",
+        "Forfait ligne fixe TT",
+        "Je veux un forfait pour appeler depuis chez moi",
+        "Combien coûte un forfait fixe ?",
+        "Je veux appeler depuis mon téléphone fixe",
+        "Vous avez des forfaits pour le fixe ?",
+        "C'est quoi vos offres pour la ligne fixe ?",
+        "Je cherche un forfait économique pour appeler depuis chez moi",
+        "Quel est le prix des appels depuis un fixe TT ?",
+        "Je veux des appels illimités depuis mon fixe"
+      ],
+      "responses": [
+        "📞 ForFIX c'est le forfait appels idéal pour votre ligne fixe !\n\n🔹 Appels illimités vers tous les fixes en Tunisie → à partir de 15 DT/mois\n🔹 Options : 1/2H, 3H, 8H, 20H vers fixes et mobiles de tous opérateurs\n🔹 Inclut aussi les pays de la zone 2 🌍\n💰 Au-delà du forfait : 36 millimes/minute seulement\n✅ Disponible en formule post-payée ou plafonnée\n🎁 Services CLIP et Appel en attente offerts gratuitement !"
+      ]
+    },
+    {
+      "tag": "app_mytt",
+      "type": "simple",
+      "patterns": [
+        "C'est quoi MY TT ?",
+        "Application MY TT",
+        "Comment utiliser MY TT ?",
+        "Je veux télécharger MY TT",
+        "Application Tunisie Telecom",
+        "Comment gérer mon compte TT ?",
+        "App TT",
+        "Vous avez une application mobile ?",
+        "C'est quoi l'appli TT ?",
+        "Comment consulter mon solde ?",
+        "Comment voir ma consommation ?",
+        "Je veux gérer mon abonnement depuis mon téléphone",
+        "Comment télécharger l'application TT ?",
+        "Où trouver l'application Tunisie Telecom ?"
+      ],
+      "responses": [
+        "📱 MY TT c'est l'application officielle de Tunisie Telecom — gérez tout depuis votre téléphone !\n\n✅ Consulter votre solde et consommation\n✅ Activer ou changer votre forfait\n✅ Créer votre forfait sur mesure avec JAWEKNET\n✅ Payer avec remise de 10% via carte bancaire\n✅ Suivre vos factures et réclamations\n\n📥 Disponible gratuitement sur 👉 Google Play & App Store\n🔍 Recherchez 'MY TT' et téléchargez-la dès maintenant ! 😊"
+      ]
+    },
+    {
+      "tag": "service_client",
+      "type": "simple",
+      "patterns": [
+        "Comment contacter le service client ?",
+        "Numéro du service client TT",
+        "Je veux parler à un conseiller",
+        "Comment appeler TT ?",
+        "Service après-vente TT",
+        "Assistance Tunisie Telecom",
+        "Où se trouve l'espace TT ?",
+        "Je veux un conseiller humain",
+        "Comment joindre TT ?",
+        "Quel est le numéro de TT ?",
+        "Je veux parler à quelqu'un chez TT",
+        "Y a-t-il une agence TT près de chez moi ?",
+        "Comment avoir de l'aide chez TT ?",
+        "Je veux contacter le support TT"
+      ],
+      "responses": [
+        "📞 Voici comment nous contacter facilement :\n\n🔹 Service client : 📞 1298 (disponible 24h/24, 7j/7)\n🔹 Application : 📱 MY TT\n🔹 Site web : 🌐 tunisietelecom.tn\n🔹 Espace TT : 🏪 rendez-vous dans l'agence la plus proche\n\nNous sommes toujours là pour vous aider ! 😊"
+      ]
+    }
+  ]
+}

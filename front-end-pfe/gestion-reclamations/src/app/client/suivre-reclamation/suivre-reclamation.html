@@ -1,0 +1,107 @@
+<div class="container suivre-container">
+
+  <div class="card shadow-lg border-0 search-card">
+    <div class="card-body text-center">
+      <h3 class="title">
+        <i class="bi bi-search"></i>
+        Suivre une réclamation
+      </h3>
+      <p class="text-muted subtitle">
+        Entrez la référence pour consulter l'état de votre demande
+      </p>
+
+      <div class="input-group search-input">
+        <span class="input-group-text">
+          <i class="bi bi-hash"></i>
+        </span>
+        <input
+          type="text"
+          class="form-control form-control-lg"
+          [(ngModel)]="reference"
+          placeholder="Ex: REC-A1B2C3"
+        >
+        <button
+          class="btn btn-primary btn-lg"
+          (click)="rechercher()"
+        >
+          <i class="bi bi-search"></i>
+          Rechercher
+        </button>
+      </div>
+
+      <div *ngIf="loading" class="mt-4 text-center">
+        <div class="spinner-border text-primary"></div>
+        <p class="text-muted mt-2">Recherche en cours...</p>
+      </div>
+
+      <div *ngIf="errorMessage" class="alert alert-danger mt-4">
+        <i class="bi bi-exclamation-circle"></i>
+        {{ errorMessage }}
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="reclamation" class="card shadow-lg border-0 mt-5 details-card">
+    <div class="card-header">
+      <h5 class="mb-0">
+        <i class="bi bi-file-earmark-text"></i>
+        Détails de votre réclamation
+      </h5>
+    </div>
+
+    <div class="card-body">
+      <div class="dashboard-grid">
+        
+        <div class="grid-box">
+          <div class="box-icon"><i class="bi bi-key-fill"></i></div>
+          <div class="box-content">
+            <label>Référence</label>
+            <p>{{ reclamation.reference }}</p>
+          </div>
+        </div>
+
+        <div class="grid-box">
+          <div class="box-icon"><i class="bi bi-list-task"></i></div>
+          <div class="box-content">
+            <label>Nature</label>
+            <p>{{ reclamation.nature }}</p>
+          </div>
+        </div>
+
+        <div class="grid-box">
+          <div class="box-icon"><i class="bi bi-telephone-fill"></i></div>
+          <div class="box-content">
+            <label>Numéro concerné</label>
+            <p>{{ reclamation.num_concerne }}</p>
+          </div>
+        </div>
+
+        <div class="grid-box">
+          <div class="box-icon"><i class="bi bi-info-circle-fill"></i></div>
+          <div class="box-content">
+            <label>Statut actuel</label>
+            <div class="status-box">
+              <span [class]="getStatusClass(reclamation.statut)">
+                {{ reclamation.statut }}
+              </span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="alert alert-info mt-4 info-message">
+        <ng-container *ngIf="reclamation.statut === 'CLOTURE'; else statutNormal">
+          Votre réclamation <strong>{{ reclamation.reference }}</strong> est clôturée.  
+          Nous espérons que notre service vous a satisfait.
+        </ng-container>
+
+        <ng-template #statutNormal>
+            Votre réclamation <strong>{{ reclamation.reference }}</strong> est actuellement <strong>{{ reclamation.statut }}</strong>.
+            Nous vous contacterons sur le numéro <strong>{{ reclamation.num_mobile }}</strong> pour toute mise à jour .
+        </ng-template>
+      </div>
+    </div>
+  </div>
+
+</div>

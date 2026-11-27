@@ -1,0 +1,89 @@
+<div class="tt-hero hero-fill">
+  <div class="hero-text hero-chat">
+    <div class="hero-top">
+      <h2>Bienvenue, {{ fullName }} 👋</h2>
+      <p>
+        Une question, un problème ou un suivi à effectuer ? <strong>TT Assistant</strong> 
+        vous accompagne à chaque étape avec des réponses immédiates et personnalisées. 
+        Gagnez du temps et gérez vos demandes en quelques clics seulement. <br>
+        <span class="hero-tagline">Votre assistance digitale, 24h/24.</span>
+      </p>
+
+      <div class="hero-chips">
+        <span class="chip"><i class="bi bi-lightning-charge"></i> Réponses instantanées</span>
+        <span class="chip"><i class="bi bi-shield-check"></i> Assistance sécurisée</span>
+        <span class="chip"><i class="bi bi-emoji-smile"></i> 24/7</span>
+        <span class="chip"><i class="bi bi-clock-history"></i> Suivi en temps réel</span>
+      </div>
+    </div>
+    
+    <div class="hero-bottom hero-chat-ad">
+      <div class="chat-ad-left">
+        <div class="chat-badge"><i class="bi bi-robot"></i></div>
+        <div class="chat-ad-text">
+          <div class="chat-ad-title">Essayez TT Assistant</div>
+          <div class="chat-ad-sub">Posez votre question et obtenez une réponse immédiate.</div>
+        </div>
+      </div>
+      <div class="chat-ad-actions">
+        <a class="primary-btn" >
+          <i class="bi bi-chat-dots"></i> Ouvrir TT Assistant
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-card summary-card">
+    <div class="hero-card-title">Résumé de vos réclamations</div>
+
+    <div class="summary-donut">
+  <div class="donut"
+    [style.--pAssigne]="pAssigne + '%'"
+    [style.--pEncours]="pEncours + '%'"
+    [style.--pCloturees]="pCloturees + '%'">
+    <div class="donut-center">
+      <div class="donut-total">{{ stats.total }}</div>
+      <div class="donut-label">Total</div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item">
+      <span class="legend-dot dot-assigne"></span>
+      <div class="legend-text">
+        <div class="legend-title">Assignées</div>
+        <div class="legend-sub">{{ stats.assigne }}</div>
+      </div>
+    </div>
+
+    <div class="legend-item">
+      <span class="legend-dot dot-encours"></span>
+      <div class="legend-text">
+        <div class="legend-title">En cours</div>
+        <div class="legend-sub">{{ stats.enCours }}</div>
+      </div>
+    </div>
+
+    <div class="legend-item">
+      <span class="legend-dot dot-cloturees"></span>
+      <div class="legend-text">
+        <div class="legend-title">Clôturées</div>
+        <div class="legend-sub">{{ stats.cloturees }}</div>
+      </div>
+    </div>
+
+    <div class="legend-item">
+      <span class="legend-dot dot-rest"></span>
+      <div class="legend-text">
+        <div class="legend-title">Autres</div>
+        <div class="legend-sub">{{ stats.autre }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    <div class="summary-actions">
+      <a class="link" routerLink="/client-home/history">Voir l’historique →</a>
+    </div>
+  </div>
+</div>

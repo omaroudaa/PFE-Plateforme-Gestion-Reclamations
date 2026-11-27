@@ -1,0 +1,98 @@
+<div class="page d-flex align-items-center justify-content-center">
+  <div class="card shadow-lg">
+
+    <button
+      type="button"
+      class="btn-close-custom"
+      aria-label="Fermer"
+      routerLink="/home"
+    >
+      <i class="bi bi-x-lg"></i>
+    </button>
+
+    <div class="header">
+      <div class="brand">
+        <img src="images/logo.png" alt="Logo" class="logo" />
+        <div class="title">
+          <h1 class="m-0">Vérification OTP</h1>
+          <p class="m-1">Sécurisation de votre connexion</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-4 p-md-5">
+      <form (ngSubmit)="verifyAgentOtp()">
+
+        <div class="info-box mb-4">
+          <div class="info-icon">
+            <i class="bi bi-shield-lock"></i>
+          </div>
+          <div class="info-text">
+            Un code de vérification a été envoyé à votre adresse email.
+            Veuillez saisir les 6 chiffres ci-dessous pour continuer votre connexion.
+          </div>
+        </div>
+
+        <label class="form-label label d-block mb-3">Code OTP</label>
+
+        <div class="otp-wrapper mb-3">
+          <input
+            *ngFor="let i of [0,1,2,3,4,5]"
+            #otpInput
+            type="text"
+            maxlength="1"
+            inputmode="numeric"
+            autocomplete="one-time-code"
+            class="otp-box"
+            [value]="getOtpChar(i)"
+            (input)="onOtpInput($event, i)"
+            (keydown)="onOtpKeyDown($event, i)"
+            (paste)="onOtpPaste($event)"
+          />
+        </div>
+
+        <div class="timer-box text-center mb-3">
+          <span class="timer-label">Le code expire dans :</span>
+          <span class="timer-value">
+            00:{{ timeLeft < 10 ? '0' + timeLeft : timeLeft }}
+          </span>
+        </div>
+
+        <button
+          type="submit"
+          class="btn btn-custom w-100 py-2"
+          [disabled]="!isOtpComplete()"
+        >
+          Vérifier
+        </button>
+
+        <div class="text-center mt-3">
+          <ng-container *ngIf="timeLeft > 0; else resendBlock">
+            <p class="pp m-0">Vous n'avez pas encore reçu le code ?</p>
+            <p class="hint-small">Veuillez patienter quelques secondes.</p>
+          </ng-container>
+
+          <ng-template #resendBlock>
+            <p class="pp m-0">Le code a expiré.</p>
+            <button
+              type="button"
+              class="link mt-1 d-inline-block border-0 bg-transparent"
+              (click)="resendOtp()"
+            >
+              Renvoyer le code
+            </button>
+          </ng-template>
+        </div>
+
+        <span *ngIf="successMsg" class="alert alert-success d-block mt-3">
+          {{ successMsg }}
+        </span>
+
+        <span *ngIf="errorMsg" class="alert alert-danger d-block mt-3">
+          {{ errorMsg }}
+        </span>
+
+      </form>
+    </div>
+  </div>
+</div>

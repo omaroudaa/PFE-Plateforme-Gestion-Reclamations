@@ -1,0 +1,209 @@
+<div class="toolbar">
+  <div class="search">
+    <i class="bi bi-search"></i>
+    <input [(ngModel)]="qAdmins" placeholder="Rechercher (nom, email, CIN)..." />
+    <select [(ngModel)]="adminStatus">
+      <option value="TOUS">Statut: Tous</option>
+      <option value="ACTIF">Actif</option>
+      <option value="SUSPENDU">Suspendu</option>
+    </select>
+  </div>
+  <button class="primary" (click)="openCreateAdmin()">
+    <i class="bi bi-person-plus"></i> Nouvel admin
+  </button>
+</div>
+
+<div class="card table-card">
+  <div class="card-head">
+    <div class="card-title">
+      <i class="bi bi-shield-lock"></i> Comptes administrateurs
+    </div>
+    <div class="card-sub">
+      {{ filteredAdmins.length }} résultat(s)
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table class="tt-table">
+      <thead>
+        <tr>
+          <th>Identifiant</th>
+          <th>Nom</th>
+          <th>Email</th>
+          <th>CIN</th>
+          <th>Super Admin</th>
+          <th>Statut</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let a of filteredAdmins">
+          <td class="mono">{{ a.id }}</td>
+          <td class="t-strong">{{ a.nom }} {{ a.prenom }}</td>
+          <td class="mono">{{ a.email }}</td>
+          <td class="mono">{{ a.cin }}</td>
+          <td>
+            <span class="badge"
+              [class.b-ok]="a.is_super === true"
+              [class.b-warn]="a.is_super === false">
+              {{ a.is_super ? 'Super Admin' : 'Admin' }}
+            </span>
+          </td>
+          <td>
+            <span class="badge"
+              [class.b-ok]="a.statut === 'ACTIF'"
+              [class.b-warn]="a.statut === 'SUSPENDU'">
+              {{ a.statut }}
+            </span>
+          </td>
+          <td class="actions">
+            <button class="mini-btn" (click)="openEditAdmin(a)">
+              <i class="bi bi-pencil"></i>
+            </button>
+            <button class="mini-btn danger" (click)="deleteAdmin(a)">
+              <i class="bi bi-trash"></i>
+            </button>
+          </td>
+        </tr>
+        <tr *ngIf="filteredAdmins.length === 0">
+          <td colspan="7" class="empty">Aucun administrateur trouvé.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="tt-modal-backdrop" *ngIf="adminModalOpen && !editingAdmin">
+  <div class="tt-modal">
+    <div class="tt-modal-head">
+      <div class="tt-modal-title">
+        <i class="bi bi-person-plus"></i> Nouvel administrateur
+      </div>
+      <button class="tt-modal-close" (click)="closeModal()">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <div class="tt-modal-body">
+      <form #createForm="ngForm">
+        <div class="tt-col">
+          <label>Identifiant</label>
+          <input [(ngModel)]="adminForm.id" name="id" required #id="ngModel" />
+        </div>
+
+        <div class="tt-row">
+          <div class="tt-col">
+            <label>Nom</label>
+            <input [(ngModel)]="adminForm.nom" name="nom" required #nom="ngModel" />
+          </div>
+          <div class="tt-col">
+            <label>Prénom</label>
+            <input [(ngModel)]="adminForm.prenom" name="prenom" required #prenom="ngModel" />
+          </div>
+        </div>
+
+        <div class="tt-col">
+          <label>Email</label>
+          <input [(ngModel)]="adminForm.email" name="email" required type="email" #email="ngModel" />
+        </div>
+
+        <div class="tt-row">
+          <div class="tt-col">
+            <label>CIN</label>
+            <input [(ngModel)]="adminForm.cin" name="cin" required pattern="^[0-9]{8}$" #cin="ngModel" />
+          </div>
+          <div class="tt-col">
+            <label>Mot de passe</label>
+            <input [(ngModel)]="adminForm.password" name="password" required type="password" #password="ngModel" />
+          </div>
+        </div>
+
+        <div class="tt-row">
+          <div class="tt-col">
+            <label>Type de compte</label>
+            <select [(ngModel)]="adminForm.is_super" name="is_super" required>
+              <option [ngValue]="false">Admin</option>
+              <option [ngValue]="true">Super Admin</option>
+            </select>
+          </div>
+          <div class="tt-col">
+            <label>Statut</label>
+            <select [(ngModel)]="adminForm.statut" name="statut" required>
+              <option value="ACTIF">ACTIF</option>
+              <option value="SUSPENDU">SUSPENDU</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="tt-modal-foot">
+          <button type="button" class="ghost" (click)="closeModal()">Annuler</button>
+          <button type="button" class="primary" (click)="createAdmin()" [disabled]="!createForm.valid">
+            <i class="bi bi-person-plus"></i> Créer
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="tt-modal-backdrop" *ngIf="adminModalOpen && editingAdmin">
+  <div class="tt-modal">
+    <div class="tt-modal-head">
+      <div class="tt-modal-title">
+        <i class="bi bi-pencil-square"></i> Modifier administrateur
+      </div>
+      <button class="tt-modal-close" (click)="closeModal()">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <div class="tt-modal-body">
+      <form #editForm="ngForm">
+        <div class="tt-col">
+          <label>Identifiant</label>
+          <input [(ngModel)]="adminForm.id" name="id" readonly />
+        </div>
+
+        <div class="tt-row">
+          <div class="tt-col">
+            <label>Nom</label>
+            <input [(ngModel)]="adminForm.nom" name="nom" required />
+          </div>
+          <div class="tt-col">
+            <label>Prénom</label>
+            <input [(ngModel)]="adminForm.prenom" name="prenom" required />
+          </div>
+        </div>
+
+        <div class="tt-col">
+          <label>Email</label>
+          <input [(ngModel)]="adminForm.email" name="email" required type="email" />
+        </div>
+
+        <div class="tt-row">
+          <div class="tt-col">
+            <label>Type de compte</label>
+            <select [(ngModel)]="adminForm.is_super" name="is_super" required>
+              <option [ngValue]="false">Admin</option>
+              <option [ngValue]="true">Super Admin</option>
+            </select>
+          </div>
+          <div class="tt-col">
+            <label>Statut</label>
+            <select [(ngModel)]="adminForm.statut" name="statut" required>
+              <option value="ACTIF">ACTIF</option>
+              <option value="SUSPENDU">SUSPENDU</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="tt-modal-foot">
+          <button type="button" class="ghost" (click)="closeModal()">Annuler</button>
+          <button type="button" class="primary" (click)="updateAdmin()" [disabled]="!editForm.valid">
+            <i class="bi bi-floppy"></i> Enregistrer
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

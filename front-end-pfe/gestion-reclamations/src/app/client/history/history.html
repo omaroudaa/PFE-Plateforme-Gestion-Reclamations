@@ -1,0 +1,112 @@
+<div class="history-main-container">
+  <!-- Header -->
+  <div class="history-header-bar">
+    <div class="header-left">
+      <div class="title-with-icon">
+        <i class="bi bi-card-checklist main-icon"></i>
+        <div>
+          <h5 class="m-0 text-white fw-bold">Mes Réclamations</h5>
+          <span class="header-subtitle">Suivi en temps réel</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="sort-box">
+        <span class="sort-label">Trier par :</span>
+        <select class="form-select sort-dropdown" [(ngModel)]="selectedSort" (change)="applyFilters()">
+          <option value="date_creation">Date de dépôt</option>
+          <option value="reference">Référence</option>
+        </select>
+      </div>
+
+      <div class="search-box">
+        <i class="bi bi-search"></i>
+        <input type="text" placeholder="Référence ou nature..." [(ngModel)]="searchTerm" (input)="applyFilters()">
+      </div>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="table-card">
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead>
+          <tr>
+            <th class="ps-4">Référence</th>
+            <th>Date de Dépôt</th>
+            <th>Nature / Catégorie</th>
+            <th>Description</th>
+            <th class="text-center">Statut</th>
+            <th class="text-center">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let rec of filteredReclamations">
+            <td class="ps-4"><span class="ref-tag">#{{ rec.reference }}</span></td>
+            <td>
+              <div class="date-stack">
+                <span class="main-date">{{ rec.date_creation | date:'dd/MM/yyyy' }}</span>
+                <span class="sub-time">{{ rec.date_creation | date:'HH:mm' }}</span>
+              </div>
+            </td>
+            <td>
+              <div class="service-stack">
+                <span class="service-name">{{ rec.nature }}</span>
+                <span class="category-badge">{{ rec.categorie }}</span>
+              </div>
+            </td>
+            <td><div class="desc-cell" [title]="rec.description">{{ rec.description }}</div></td>
+            <td class="text-center">
+              <span [ngClass]="getStatusClass(rec.statut)">{{ rec.statut }}</span>
+            </td>
+            <td class="text-center pe-4">
+              <div class="action-btns">
+                <button class="btn-mod" [disabled]="rec.statut === 'CLOTURE'" (click)="openEditModal(rec)">
+                  <i class="bi bi-pencil"></i>
+                </button>
+                <button class="btn-del" (click)="deleteReclamation(rec.reference)">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Modal Popup -->
+  <div class="modal-backdrop-tt" *ngIf="showEditModal">
+    <div class="modal-box-tt border-popup">
+      <div class="modal-header-tt">
+        <h6 class="m-0"><i class="bi bi-pencil-square"></i> Modifier Réclamation #{{ selectedReclamation.reference }}</h6>
+        <button class="btn-close-tt" (click)="closeModal()">&times;</button>
+      </div>
+      <div class="modal-body-tt">
+        <!-- Description en haut -->
+        <div class="mb-3">
+          <label class="form-label small fw-bold"><i class="bi bi-card-text"></i> Description</label>
+          <textarea class="form-control" [(ngModel)]="selectedReclamation.description" rows="4"></textarea>
+        </div>
+        <!-- Ligne Numéro concerné + Numéro mobile -->
+        <div class="row g-3">
+          <div class="col">
+            <label class="form-label small fw-bold"><i class="bi bi-info-circle"></i> Numéro concerné</label>
+            <input type="text" class="form-control" [(ngModel)]="selectedReclamation.num_concerne" disabled>
+          </div>
+          <div class="col">
+            <label class="form-label small fw-bold"><i class="bi bi-telephone"></i> Numéro mobile</label>
+            <input type="text" class="form-control" [(ngModel)]="selectedReclamation.num_mobile">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer-tt">
+        <button class="btn btn-sm btn-light me-2" (click)="closeModal()"><i class="bi bi-x-circle"></i> Annuler</button>
+        <button class="btn btn-sm btn-primary-tt" 
+        *ngIf="selectedReclamation"
+        (click)="saveReclamation()">Valider</button>
+      </div>
+    </div>
+  </div>
+</div>

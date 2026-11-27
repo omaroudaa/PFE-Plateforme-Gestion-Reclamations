@@ -1,0 +1,51 @@
+.logs-container {
+  padding: 24px;
+}
+
+.logs-title {
+  font-size: 1.4rem;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.loading, .empty {
+  text-align: center;
+  padding: 40px;
+  color: #888;
+}
+
+.logs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.logs-table th {
+  background-color: #f5f5f5;
+  padding: 12px;
+  text-align: left;
+  border-bottom: 2px solid #ddd;
+}
+
+.logs-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #eee;
+}
+
+.logs-table tr:hover {
+  background-color: #fafafa;
+}
+
+/* Badges */
+.badge {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.badge-green  { background-color: #d4edda; color: #155724; }
+.badge-orange { background-color: #fff3cd; color: #856404; }
+.badge-blue   { background-color: #cce5ff; color: #004085; }
+.badge-red    { background-color: #f8d7da; color: #721c24; }
+.badge-gray   { background-color: #e2e3e5; color: #383d41; }

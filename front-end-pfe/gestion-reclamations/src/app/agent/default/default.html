@@ -1,0 +1,476 @@
+<!-- ── Toolbar ────────────────────────────────────────── -->
+<div class="toolbar">
+  <div class="search">
+    <i class="bi bi-search"></i>
+    <input type="text" placeholder="Référence, client, catégorie…" [(ngModel)]="q" />
+    <span class="search-count" *ngIf="q">{{ filtered.length }}</span>
+  </div>
+  <div class="filter-group">
+    <div class="filter-chip" [class.active]="natureFilter !== 'TOUS'">
+      <i class="bi bi-broadcast"></i>
+      <select [(ngModel)]="natureFilter">
+        <option value="TOUS">Toutes les Natures</option>
+        <option value="FIXE">FIXE</option>
+        <option value="MOBILE">MOBILE</option>
+      </select>
+    </div>
+    <div class="filter-chip" [class.active]="categoryFilter !== 'TOUS'">
+      <i class="bi bi-grid-3x3-gap"></i>
+      <select [(ngModel)]="categoryFilter">
+        <option value="TOUS">Toutes les Catégories</option>
+        <option value="FACTURATION">FACTURATION</option>
+        <option value="SOLDE">SOLDE</option>
+        <option value="DEBIT">DEBIT</option>
+        <option value="EQUIPEMENT">EQUIPEMENT</option>
+        <option value="INSTALLATION">INSTALLATION</option>
+        <option value="QUALITE_RESEAU_MOBILE">QUALITE RÉSEAU</option>
+        <option value="FORFAIT">FORFAIT</option>
+        <option value="COPURE_INTERNET">COUPURE INTERNET</option>
+      </select>
+    </div>
+    <div class="filter-chip" [class.active]="priorityFilter !== 'TOUS'">
+      <i class="bi bi-flag"></i>
+      <select [(ngModel)]="priorityFilter">
+        <option value="TOUS">Toutes les Priorités</option>
+        <option value="HAUTE">HAUTE</option>
+        <option value="NORMALE">NORMALE</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<!-- ── Stats Row ─────────────────────────────────────── -->
+<div class="stats-row">
+  <div class="stat-pill">
+    <i class="bi bi-inboxes"></i>
+    <span>{{ totalCount }} réclamation(s) active(s)</span>
+  </div>
+  <div class="stat-pill danger" *ngIf="hauteCount > 0">
+    <i class="bi bi-exclamation-triangle-fill"></i>
+    <span>{{ hauteCount }} haute priorité</span>
+  </div>
+  <a class="history-link" routerLink="/agent-home/history">
+    <i class="bi bi-clock-history"></i> Historique complet
+    <i class="bi bi-arrow-right"></i>
+  </a>
+</div>
+
+<!-- ── Cards Grid ─────────────────────────────────────── -->
+<div class="cards-grid">
+  <div class="rec-card" *ngFor="let r of filtered"
+    [class.card-haute]="r.priorite === 'HAUTE'" (click)="openDetails(r)">
+
+    <div class="card-accent" [ngClass]="'accent-' + r.statut.toLowerCase()"></div>
+    <div class="card-inner">
+
+      <div class="card-header">
+        <div class="card-ref"><i class="bi bi-hash"></i>{{ r.reference }}</div>
+        <div class="card-badges">
+          <span [class]="prioriteClass(r.priorite)">
+            <i class="bi" [ngClass]="r.priorite === 'HAUTE' ? 'bi-flag-fill' : 'bi-flag'"></i>
+            {{ r.priorite }}
+          </span>
+          <span [class]="statusClass(r.statut)">{{ r.statut | titlecase }}</span>
+        </div>
+      </div>
+
+      <div class="card-client">
+        <div class="avatar">{{ r.nom.charAt(0) }}{{ r.prenom.charAt(0) }}</div>
+        <div class="client-info">
+          <div class="client-name">{{ r.nom }} {{ r.prenom }}</div>
+          <div class="client-sub">{{ r.num_mobile || r.num_concerne || '—' }}</div>
+        </div>
+      </div>
+
+      <div class="card-meta">
+        <span class="meta-chip">
+          <i class="bi" [ngClass]="categoryIcon(r.categorie)"></i>
+          {{ r.categorie | titlecase }}
+        </span>
+        <span class="meta-chip nature">
+          <i class="bi" [ngClass]="r.nature === 'MOBILE' ? 'bi-phone' : 'bi-house-door'"></i>
+          {{ r.nature }}
+        </span>
+      </div>
+
+      <p class="card-desc">{{ r.description }}</p>
+
+      <div class="card-footer">
+        <span class="card-date">
+          <i class="bi bi-calendar3"></i>
+          {{ r.date_creation | date:'dd/MM/yyyy' }}
+        </span>
+        <div class="card-actions">
+          <button *ngIf="!isManager" class="open-btn"
+            (click)="openDetails(r); $event.stopPropagation()">
+            <i class="bi bi-pencil-square"></i> Traiter
+          </button>
+          <ng-container *ngIf="isManager">
+            <button class="open-btn btn-consult"
+              (click)="openDetails(r); $event.stopPropagation()">
+              <i class="bi bi-eye"></i> Consulter
+            </button>
+            <button class="open-btn btn-orient-card"
+              (click)="openOrientModal(r, $event)">
+              <i class="bi bi-send"></i> Orienter
+            </button>
+          </ng-container>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="filtered.length === 0">
+    <div class="empty-icon"><i class="bi bi-inbox"></i></div>
+    <div class="empty-title">Aucune réclamation</div>
+    <div class="empty-sub">Modifiez vos filtres pour afficher des résultats.</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     MODAL 1 — Traitement (agent) / Consultation (manager)
+═══════════════════════════════════════════════════════ -->
+<div class="modal-overlay" *ngIf="selected" (click)="closeDetails()">
+  <div class="modal-box" (click)="$event.stopPropagation()">
+
+    <div class="modal-head">
+      <div class="modal-title">
+        <i class="bi bi-pencil-square"></i>
+        {{ isManager ? 'Consultation' : 'Traitement' }} — {{ selected.reference }}
+      </div>
+      <div class="modal-head-badges">
+        <span [class]="prioriteClass(selected.priorite)">
+          <i class="bi" [ngClass]="selected.priorite === 'HAUTE' ? 'bi-flag-fill' : 'bi-flag'"></i>
+          {{ selected.priorite }}
+        </span>
+        <span [class]="statusClass(selected.statut)">{{ selected.statut }}</span>
+      </div>
+      <button class="icon-x" (click)="closeDetails()"><i class="bi bi-x-lg"></i></button>
+    </div>
+
+    <div class="modal-body">
+
+      <!-- Section 1 : Informations client -->
+      <div class="detail-section">
+        <div class="section-label"><i class="bi bi-person-circle"></i> Informations client</div>
+        <div class="detail-grid">
+          <div class="detail-item">
+            <span class="di-label">Nom complet</span>
+            <span class="di-value">{{ selected.nom }} {{ selected.prenom }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="di-label">Email</span>
+            <span class="di-value">{{ selected.email }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="di-label">Adresse</span>
+            <span class="di-value">{{ selected.adresse || '—' }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="di-label">Numéro</span>
+            <span class="di-value">{{ selected.num_mobile || selected.num_concerne || '—' }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2 : Réclamation (modifiable par tous) -->
+      <div class="detail-section">
+        <div class="section-label"><i class="bi bi-clipboard2-pulse"></i> Réclamation</div>
+        <div class="detail-grid">
+
+          <div class="detail-item">
+            <span class="di-label">Nature</span>
+            <select [(ngModel)]="selected.nature">
+              <option value="FIXE">FIXE</option>
+              <option value="MOBILE">MOBILE</option>
+            </select>
+          </div>
+
+          <div class="detail-item">
+            <span class="di-label">Priorité</span>
+            <select [(ngModel)]="selected.priorite">
+              <option value="HAUTE">HAUTE</option>
+              <option value="NORMALE">NORMALE</option>
+            </select>
+          </div>
+
+          <div class="detail-item">
+            <span class="di-label">Statut</span>
+            <select [(ngModel)]="selected.statut">
+              <option value="ASSIGNE">ASSIGNE</option>
+              <option value="EN_COUR">EN_COURS</option>
+              <option value="RESOLUT">RESOLUE</option>
+              <option value="CLOTURE">CLOTURE</option>
+            </select>
+          </div>
+
+          <div class="detail-item">
+            <span class="di-label">Date création</span>
+            <input [value]="selected.date_creation | date:'dd/MM/yyyy HH:mm'"
+                   readonly class="readonly" />
+          </div>
+
+          <div class="detail-item full">
+            <span class="di-label">Catégorie</span>
+            <select [(ngModel)]="selected.categorie">
+              <option value="FACTURATION">FACTURATION</option>
+              <option value="SOLDE">SOLDE</option>
+              <option value="DEBIT">DEBIT</option>
+              <option value="EQUIPEMENT">EQUIPEMENT</option>
+              <option value="INSTALLATION">INSTALLATION</option>
+              <option value="QUALITE_RESEAU_MOBILE">QUALITE_RESEAU_MOBILE</option>
+              <option value="FORFAIT">FORFAIT</option>
+              <option value="COPURE_INTERNET">COPURE_INTERNET</option>
+            </select>
+          </div>
+
+          <div class="detail-item full">
+            <span class="di-label">Description du client</span>
+            <div class="di-text">{{ selected.description }}</div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Section 3 : Timeline des interactions -->
+      <div class="detail-section timeline-section">
+        <div class="section-label">
+          <i class="bi bi-clock-history"></i> Historique des échanges
+          <span class="timeline-count" *ngIf="interactions.length > 0">
+            {{ interactions.length }}
+          </span>
+        </div>
+
+        <div class="timeline-loading" *ngIf="interactionsLoading">
+          <i class="bi bi-hourglass-split"></i><span>Chargement…</span>
+        </div>
+
+        <div class="timeline-empty" *ngIf="!interactionsLoading && interactions.length === 0">
+          <i class="bi bi-chat-square-dots"></i>
+          <span>Aucun échange pour le moment.</span>
+        </div>
+
+        <div class="timeline-list" *ngIf="!interactionsLoading && interactions.length > 0">
+          <div class="timeline-item" *ngFor="let item of interactions"
+               [ngClass]="eventClass(item.eventType)">
+
+            <div class="tl-icon">
+              <i class="bi" [ngClass]="eventIcon(item.eventType)"></i>
+            </div>
+
+            <div class="tl-content">
+              <div class="tl-header">
+                <span class="tl-auteur" [ngClass]="auteurClass(item.auteurType)">
+                  {{ item.auteurNom }}
+                </span>
+                <span class="tl-badge" [ngClass]="eventClass(item.eventType)">
+                  {{ eventLabel(item.eventType) }}
+                </span>
+                <span class="tl-date">{{ item.date | date:'dd/MM/yyyy HH:mm' }}</span>
+              </div>
+              <div class="tl-message">{{ item.message }}</div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 4 : Retour au Manager (agents uniquement) -->
+      <div class="detail-section retour-section" *ngIf="!isManager">
+        <div class="section-label">
+          <i class="bi bi-arrow-return-left"></i> Retourner au Manager
+        </div>
+
+        <div class="retour-trigger" *ngIf="!showRetourForm">
+          <p class="retour-hint">
+            Vous ne pouvez pas traiter cette réclamation ? Renvoyez-la au manager.
+          </p>
+          <button class="btn-retour-open" (click)="openRetourForm()">
+            <i class="bi bi-arrow-return-left"></i> Retourner au Manager
+          </button>
+        </div>
+
+        <div class="retour-form" *ngIf="showRetourForm">
+          <div class="detail-item full">
+            <span class="di-label">Motif du retour (obligatoire)</span>
+            <textarea rows="3" [(ngModel)]="motifRetour"
+              placeholder="Ex: Problème hors périmètre, nécessite intervention spécialisée…">
+            </textarea>
+          </div>
+          <div class="retour-form-actions">
+            <button class="btn-ghost" (click)="cancelRetour()">
+              <i class="bi bi-x"></i> Annuler
+            </button>
+            <button class="btn-retour-confirm" (click)="retournerManager()"
+              [disabled]="!motifRetour.trim()">
+              <i class="bi bi-send"></i> Confirmer le retour
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-ghost" (click)="closeDetails()">
+        <i class="bi bi-x"></i> Annuler
+      </button>
+      <!-- Enregistrer uniquement pour les agents non-manager -->
+      <button class="btn-primary"  (click)="saveSelected()">
+        <i class="bi bi-save2"></i> Enregistrer
+      </button>
+      <!-- Raccourci orientation pour le manager -->
+      <button class="btn-orient-shortcut" *ngIf="isManager"
+        (click)="openOrientFromDetails($event)">
+        <i class="bi bi-send"></i> Orienter
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     MODAL 2 — Orientation (thème bleu/mauve)
+═══════════════════════════════════════════════════════ -->
+<div class="modal-overlay orient-overlay" *ngIf="showOrientModal" (click)="closeOrientModal()">
+  <div class="modal-box orient-modal-box" (click)="$event.stopPropagation()">
+
+    <div class="modal-head orient-head">
+      <div class="orient-head-left">
+        <div class="orient-head-icon"><i class="bi bi-arrow-left-right"></i></div>
+        <div>
+          <div class="modal-title">Orienter la réclamation</div>
+          <div class="orient-head-ref" *ngIf="orientSelected">
+            {{ orientSelected.reference }} — {{ orientSelected.nom }} {{ orientSelected.prenom }}
+          </div>
+        </div>
+      </div>
+      <button class="icon-x" (click)="closeOrientModal()"><i class="bi bi-x-lg"></i></button>
+    </div>
+
+    <div class="modal-body">
+
+      <!-- Succès -->
+      <div class="orient-success" *ngIf="orientationSuccess">
+        <i class="bi bi-check-circle-fill"></i>
+        <span>Réclamation orientée avec succès !</span>
+      </div>
+
+      <!-- Résumé réclamation -->
+      <div class="orient-recap" *ngIf="orientSelected && !orientationSuccess">
+        <div class="recap-item">
+          <i class="bi" [ngClass]="categoryIcon(orientSelected.categorie)"></i>
+          {{ orientSelected.categorie | titlecase }}
+        </div>
+        <div class="recap-item">
+          <i class="bi" [ngClass]="orientSelected.nature === 'MOBILE' ? 'bi-phone' : 'bi-house-door'"></i>
+          {{ orientSelected.nature }}
+        </div>
+        <div class="recap-item" [class.recap-haute]="orientSelected.priorite === 'HAUTE'">
+          <i class="bi" [ngClass]="orientSelected.priorite === 'HAUTE' ? 'bi-flag-fill' : 'bi-flag'"></i>
+          {{ orientSelected.priorite }}
+        </div>
+      </div>
+
+      <!-- ══ MOTIF D'ORIENTATION (obligatoire, saisi avant de choisir l'agent) ══ -->
+      <div class="motif-section" *ngIf="!orientationSuccess">
+        <div class="motif-label">
+          <i class="bi bi-chat-left-text"></i>
+          Motif d'orientation
+          <span class="motif-required">*</span>
+        </div>
+        <textarea
+          class="motif-input"
+          rows="2"
+          [(ngModel)]="motifOrientation"
+          placeholder="Ex: Problème technique nécessitant un déplacement, réclamation de facturation à traiter par appel…">
+        </textarea>
+        <span class="motif-hint" *ngIf="!motifOrientation.trim()">
+          <i class="bi bi-info-circle"></i>
+          Ce motif sera visible dans l'historique des échanges.
+        </span>
+      </div>
+
+      <!-- Chargement agents -->
+      <div class="orient-loading" *ngIf="orientationLoading">
+        <i class="bi bi-hourglass-split"></i><span>Chargement de l'équipe…</span>
+      </div>
+
+      <!-- Liste agents -->
+      <div class="orient-agents-list" *ngIf="!orientationLoading && !orientationSuccess">
+
+        <div class="orient-list-header">
+          <span>Sélectionnez un agent</span>
+          <span class="orient-list-hint">
+            <i class="bi bi-stars"></i> Recommandé = agent le moins chargé
+          </span>
+        </div>
+
+        <div class="orient-agent-card" *ngFor="let agent of teamAgents"
+          [class.is-technicien]="agent.agentType === 'TECHNICIEN'"
+          [class.is-commercial]="agent.agentType === 'COMMERCIAL'"
+          [class.is-suggested]="agent.email === agentSuggere">
+
+          <div class="suggest-pill" *ngIf="agent.email === agentSuggere">
+            <i class="bi bi-stars"></i> Recommandé
+          </div>
+
+          <div class="orient-agent-left">
+            <div class="agent-avatar"
+              [class.avatar-tech]="agent.agentType === 'TECHNICIEN'"
+              [class.avatar-com]="agent.agentType === 'COMMERCIAL'">
+              {{ agent.nom.charAt(0) }}
+            </div>
+            <div class="agent-details">
+              <div class="agent-nom">{{ agent.nom }}</div>
+              <div class="agent-role">
+                <i class="bi" [ngClass]="agentIcon(agent.agentType)"></i>
+                {{ agentLabel(agent.agentType) }}
+              </div>
+              <div class="agent-load-bar">
+                <div class="load-track">
+                  <div class="load-fill"
+                    [style.width.%]="(agent.nombreReclamations / 10) * 100"
+                    [class.fill-ok]="agent.disponibilite === 'LIBRE'"
+                    [class.fill-mid]="agent.disponibilite === 'CHARGE'"
+                    [class.fill-high]="agent.disponibilite === 'SURCHARGE'">
+                  </div>
+                </div>
+                <span class="load-count">{{ agent.nombreReclamations }} en cours</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="orient-agent-right">
+            <span class="dispo-badge" [ngClass]="dispoClass(agent.disponibilite)">
+              {{ dispoLabel(agent.disponibilite) }}
+            </span>
+            <button class="btn-assigner"
+              [class.btn-assigner-suggested]="agent.email === agentSuggere"
+              [class.btn-assigner-disabled]="!motifOrientation.trim()"
+              (click)="orienter(agent.email)"
+              [disabled]="orientationSuccess || !motifOrientation.trim()">
+              <i class="bi bi-send-fill"></i>
+              {{ agent.email === agentSuggere ? 'Assigner (Recommandé)' : 'Assigner' }}
+            </button>
+          </div>
+
+        </div>
+
+        <div class="orient-empty" *ngIf="teamAgents.length === 0">
+          <i class="bi bi-people"></i>
+          <span>Aucun agent disponible dans votre équipe.</span>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-ghost" (click)="closeOrientModal()">
+        <i class="bi bi-x"></i> Annuler
+      </button>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,88 @@
+<div class="page d-flex align-items-center justify-content-center">
+  <div class="card shadow-lg">
+
+    <!-- Bouton fermer -->
+    <button type="button" class="btn-close-custom" aria-label="Fermer" routerLink="/home">
+      <i class="bi bi-x-lg"></i>
+    </button>
+
+    <!-- Header -->
+    <div class="header">
+      <div class="brand">
+        <img src="images/logo.png" alt="Logo" class="logo" />
+        <div class="title">
+          <h1 class="m-0">Connexion</h1>
+          <p class="m-1">Espace privé</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-4 p-md-5">
+
+      <!-- STEP 1 : LOGIN FORM -->
+      <form *ngIf="!showCamera" (ngSubmit)="connect()">
+
+        <!-- Email -->
+        <div class="mb-3">
+          <label class="form-label label">Admin/Agent email*</label>
+          <div class="input-group input-group-custom">
+            <span class="input-group-text addon">
+              <i class="bi bi-envelope"></i>
+            </span>
+            <input
+              name="email"
+              type="email"
+              class="form-control input"
+              placeholder="Tapez votre email ici"
+              required
+              [(ngModel)]="user.email"
+            />
+          </div>
+        </div>
+
+        <!-- Password -->
+        <div class="mb-4">
+          <label class="form-label label">Mot de passe*</label>
+          <div class="input-group input-group-custom">
+            <span class="input-group-text addon">
+              <i class="bi bi-lock"></i>
+            </span>
+            <input
+              name="password"
+              [type]="showPassword ? 'text' : 'password'"
+              class="form-control input"
+              placeholder="Tapez votre mot de passe"
+              required
+              [(ngModel)]="user.password"
+            />
+            <span class="input-group-text addon eye" role="button" tabindex="0" (click)="togglePassword()">
+              <i class="bi" [ngClass]="showPassword ? 'bi-eye-slash' : 'bi-eye'"></i>
+            </span>
+          </div>
+        </div>
+
+        <!-- Bouton login -->
+        <button type="submit" class="btn btn-custom w-100 py-2">Se connecter</button>
+
+        <!-- message erreur -->
+        <span *ngIf="errorMsg" class="alert alert-danger d-block mt-3">
+          {{ errorMsg }}
+        </span>
+
+      </form>
+
+      <!-- STEP 2 : FACE RECOGNITION AUTOMATIQUE -->
+      <div *ngIf="showCamera" class="text-center">
+        <h5 class="mb-3">Vérification faciale</h5>
+
+        <!-- Vidéo webcam -->
+        <video #video id="video" width="350" height="260" autoplay muted class="border rounded shadow"></video>
+
+        <!-- Message pendant la détection automatique -->
+        <p class="mt-3 text-muted">Positionnez-vous face à la caméra, la vérification se fera automatiquement...</p>
+
+      </div>
+
+    </div>
+  </div>
+</div>

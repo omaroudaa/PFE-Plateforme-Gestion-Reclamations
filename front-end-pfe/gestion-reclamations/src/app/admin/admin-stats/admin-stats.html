@@ -1,0 +1,119 @@
+<!-- CHARTS LIGNE 1 -->
+<div class="charts-container">
+
+  <!-- BAR CHART -->
+  <div class="chart-card">
+    <div class="chart-wrapper">
+      <canvas #barChart baseChart
+        [data]="barChartData"
+        [options]="barChartOptions"
+        type="bar">
+      </canvas>
+    </div>
+  </div>
+
+  <!-- LINE CHART -->
+  <div class="chart-card">
+    <div class="period-selector">
+      <label class="period-label">Période :</label>
+      <input type="date" [(ngModel)]="startDate" (change)="onPeriodChange()" class="date-input">
+      <span class="period-arrow">→</span>
+      <input type="date" [(ngModel)]="endDate" (change)="onPeriodChange()" class="date-input">
+      <select (change)="onQuickSelect($event)" class="quick-select">
+        <option value="">-- Raccourci --</option>
+        <option value="7">7 derniers jours</option>
+        <option value="14">14 derniers jours</option>
+        <option value="30">30 derniers jours</option>
+        <option value="90">3 derniers mois</option>
+      </select>
+    </div>
+    <div class="chart-wrapper">
+      <canvas #lineChart baseChart
+        [data]="lineChartData"
+        [options]="lineChartOptions"
+        type="line">
+      </canvas>
+    </div>
+  </div>
+
+</div>
+
+<!-- STATS LIGNE 2 : barres -->
+<div class="mid-stats">
+
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title"><i class="bi bi-person-check"></i> Comptes par statut</div>
+      <div class="card-sub">Clients + Agents + Admins</div>
+    </div>
+    <div class="bars bars-lg">
+      <div class="bar-row" *ngFor="let s of accountsStats">
+        <span class="label">{{ s.label }}</span>
+        <div class="bar">
+          <div [class]="'fill ' + s.key" [style.width.%]="s.percent"></div>
+        </div>
+        <b class="val">{{ s.count }}</b>
+      </div>
+    </div>
+    <div class="note">
+      <i class="bi bi-info-circle"></i>
+      Indicateur simple basé sur les comptes clients/agents.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title"><i class="bi bi-diagram-3"></i> Agents par service</div>
+      <div class="card-sub">Répartition</div>
+    </div>
+    <div class="bars bars-lg">
+      <div class="bar-row" *ngFor="let srv of agentsByServiceStats">
+        <span class="label">{{ srv.label }}</span>
+        <div class="bar">
+          <div class="fill cat" [style.width.%]="srv.percent"></div>
+        </div>
+        <b class="val">{{ srv.count }}</b>
+      </div>
+    </div>
+    <div class="note">
+      <i class="bi bi-lightning-charge"></i>
+      Utile pour équilibrer la charge entre services.
+    </div>
+  </div>
+
+</div>
+
+<!-- STATS LIGNE 3 : donuts côte à côte -->
+<div class="mid-stats">
+
+  <!-- PIE CHART -->
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title"><i class="bi bi-pie-chart"></i> Répartition des Clients</div>
+      <div class="card-sub">Fixe / Mobile</div>
+    </div>
+    <div class="donut-wrapper">
+      <canvas id="pieChart"></canvas>
+    </div>
+    <div class="note">
+      <i class="bi bi-info-circle"></i>
+      Distribution basée sur le type de réclamation.
+    </div>
+  </div>
+
+    <!-- DONUT ADRESSES -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title"><i class="bi bi-geo-alt"></i> Clients par adresse</div>
+        <div class="card-sub">Répartition géographique</div>
+      </div>
+      <div class="donut-wrapper">
+        <canvas id="addressDonut"></canvas>
+      </div>
+      <div class="note">
+        <i class="bi bi-info-circle"></i>
+        Répartition géographique des clients.
+      </div>
+    </div>
+
+</div>

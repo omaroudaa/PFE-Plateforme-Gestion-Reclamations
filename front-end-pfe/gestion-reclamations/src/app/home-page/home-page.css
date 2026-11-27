@@ -1,0 +1,492 @@
+:root{
+  --blue:#0a4fbf;
+  --violet:#6d4bff;
+  --mauve:#a742f5;
+  --bg:#f6f7ff;
+  --text:#1f1f1f;
+  --muted:#5b5b6a;
+  --shadow: 0 18px 40px rgba(18, 38, 90, 0.10);
+  --radius: 22px;
+}
+
+*{ box-sizing: border-box; }
+
+.container{
+  width: min(1100px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+/* TOPBAR (vide dans ton HTML) */
+.topbar{
+  background:#fff;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 6px 18px rgba(0,0,0,.05);
+}
+.topbar-inner{ padding: 14px 0; }
+
+/* HERO */
+.hero{
+  background: linear-gradient(90deg,
+    rgba(10,79,191,.75) 0%,
+    rgba(109,75,255,.75) 45%,
+    rgba(167,66,245,.75) 100%
+  );
+  padding: 42px 0 54px;
+}
+
+/* ✅ Bouton hors du cadre + ثابت أثناء scroll */
+.hero-auth-fixed{
+  position: fixed;
+  top: 45px;     /* ✅ ajuste si ton topbar change */
+  right: 12px;   /* ✅ collé à droite de la page */
+  z-index: 9999;
+}
+
+/* cadre hero */
+.hero-inner{
+  background: linear-gradient(90deg, rgba(10,79,191,.45), rgba(167,66,245,.45));
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 26px;
+  overflow:hidden;
+  margin: 0 0 0 170px;
+
+  display:grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 18px;
+}
+
+/* Contenu gauche */
+.hero-title{
+  margin-bottom: 15px;
+  color:#fff;
+  font-size: 42px;
+  margin: 0;
+  text-shadow: 0 10px 28px rgba(0,0,0,.18);
+}
+
+.hero-subtitle{
+  color: rgba(255,255,255,.92);
+  font-size: 18px;
+  line-height: 1.8;
+  margin: 12px 0 0;
+  max-width: 550px;
+}
+
+.hero-actions{
+  display:flex;
+  gap:12px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+.btn-main, .btn-outline{
+  margin-top: 15px;
+  margin-left: 6px;
+  text-decoration:none;
+  font-weight:850;
+  border-radius: 999px;
+  padding: 12px 15px;
+  transition: transform .15s ease, box-shadow .2s ease, opacity .2s ease;
+}
+
+.btn-main{
+  background:#fff;
+  color: var(--blue);
+  box-shadow: 0 14px 26px rgba(0,0,0,.12);
+}
+.btn-main:hover{ transform: translateY(-2px); }
+
+.btn-outline{
+  border:2px solid rgba(255,255,255,.85);
+  color:#fff;
+}
+.btn-outline:hover{ opacity:.9; transform: translateY(-2px); }
+
+/* HERO RIGHT */
+.hero-right{
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+}
+.hero-img{
+  width: min(400px, 100%);
+  height:auto;
+  transform: translateY(8px);
+  filter: drop-shadow(0 18px 30px rgba(0,0,0,.18));
+}
+
+/* DROPDOWN AUTH */
+.hero-auth-dropdown{ 
+    position: relative;
+ }
+
+.hero-auth-btn{
+  display:flex;
+  align-items:center;
+  gap: 8px;
+  
+
+  background:#fff;
+  color: var(--blue);
+  font-weight:800;
+
+  padding: 10px 10px;
+  border-radius: 999px;
+  border:none;
+  cursor:pointer;
+
+  box-shadow: 0 10px 20px rgba(0,0,0,.12);
+  transition: transform .15s ease;
+}
+.hero-auth-btn:hover{ transform: translateY(-2px); }
+
+/* ✅ menu attaché au bouton fixed */
+.hero-auth-fixed .hero-auth-menu{
+  position:absolute;
+  top: calc(100% + 10px);
+  right: 2;
+  left: auto;
+
+  width: 182px;
+  background:#fff;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0,0,0,.18);
+  padding: 10px;
+  z-index: 50       ;
+}
+
+.hero-auth-item{
+  display:flex;
+  align-items:center;
+  gap: 10px;
+
+  padding: 10px 12px;
+  border-radius: 12px;
+
+  text-decoration:none;
+  color:#1f1f1f;
+  font-weight:700;
+
+  transition: background .2s ease;
+}
+.hero-auth-item i{ color: var(--blue); }
+.hero-auth-item:hover{ background: rgba(10,79,191,.08); }
+
+.chevron{ transition: transform .2s ease; }
+.chevron.rot{ transform: rotate(180deg); }
+
+/* ENTREPRISE */
+.section{
+  background:#f4f8ff;
+  padding: 60px 0;
+}
+
+.section-head{
+  text-align:center;
+  margin-bottom: 30px;
+}
+
+.section-head h2{
+  margin:0;
+  font-size: 34px;
+   background: linear-gradient(90deg,
+  #0a4fbf 0%,
+  #6d4bff 45%,
+  #a742f5 100%
+);
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  background-clip: text;
+  color: transparent;
+  font-weight: 900;
+}
+
+.section-head p{
+  margin:10px auto 0;
+  color: var(--muted);
+  max-width: 860px;
+  line-height: 1.7;
+  font-size: 20px;
+}
+
+.grid-3{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.info-card{
+  position: relative;
+  border-radius: 20px;
+  padding: 22px 20px 20px;
+  border: 1px solid rgba(10,79,191,.10);
+  box-shadow: 0 12px 26px rgba(18,38,90,.07);
+  transition: transform .22s ease, box-shadow .25s ease;
+  overflow: hidden;
+  background: #fff;
+}
+
+.info-card:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 22px 44px rgba(18,38,90,.12);
+}
+
+.icon-badge{
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 12px;
+  box-shadow: 0 12px 22px rgba(0,0,0,.10);
+}
+.icon-badge i{ font-size: 22px; color: #fff; }
+
+.info-card h3{
+  margin: 0 0 8px;
+  font-weight: 900;
+  color: var(--text);
+  font-size: 18px;
+}
+
+.info-card p{
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.info-card--blue{ background: linear-gradient(180deg, rgba(10,79,191,.10), #ffffff 60%); }
+.icon-badge--blue{ background: linear-gradient(90deg, #0a4fbf, #2f7bff); }
+
+.info-card--purple{ background: linear-gradient(180deg, rgba(109,75,255,.10), #ffffff 60%); }
+.icon-badge--purple{ background: linear-gradient(90deg, #6d4bff, #8b5cff); }
+
+.info-card--mauve{ background: linear-gradient(180deg, rgba(167,66,245,.10), #ffffff 60%); }
+.icon-badge--mauve{ background: linear-gradient(90deg, #a742f5, #d066ff); }
+
+/* HELP */
+.help{
+  background:#f4f8ff;
+  padding: 48px 0 56px;
+}
+
+.help-title{
+  text-align:center;
+  font-weight:850;
+  margin: 0 0 22px;
+  font-size: 38px;
+  background: linear-gradient(90deg,
+  #0a4fbf 0%,
+  #6d4bff 45%,
+  #a742f5 100%
+);
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  background-clip: text;
+  color: transparent;
+}
+
+.help-row{
+  display:grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  align-items: stretch;
+}
+
+/* ============================
+   HELP ITEMS (TT Blue/Purple)
+   (mêmes classes, design corrigé)
+   ============================ */
+
+.help-item, .help-social{
+  background: rgba(255,255,255,.90);
+  border: 1px solid rgba(47,107,255,.16);
+  border-radius: 18px;
+  padding: 16px 14px;
+  box-shadow: 0 10px 24px rgba(0,0,0,.06);
+  text-align:center;
+
+  transition: transform .18s ease, box-shadow .2s ease, border-color .2s ease;
+  min-height: 140px;
+  
+  text-decoration: none;
+  color: inherit;
+
+
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap: 12px;
+
+  /* petit glow très léger */
+  position: relative;
+  overflow: hidden;
+}
+
+.help-item::before,
+.help-social::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: linear-gradient(135deg,
+    rgba(47,107,255,.08) 0%,
+    rgba(106,76,255,.08) 45%,
+    rgba(179,92,255,.07) 100%
+  );
+  opacity: .65;
+  pointer-events:none;
+}
+
+.help-item > *,
+.help-social > *{
+  position: relative;
+  z-index: 1;
+}
+
+.help-item:hover, .help-social:hover{
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px rgba(106,76,255,.18);
+  border-color: rgba(179,92,255,.22);
+}
+
+/* Icône : dégradé TT au lieu du bleu fixe */
+.help-icon i{
+  font-size: 34px;
+  line-height: 1;
+  display:block;
+  background: linear-gradient(90deg,#2f6bff 0%,#6a4cff 45%,#b35cff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Texte : gris premium + mot clé en gradient */
+.help-text{
+  color: #6b7280;
+  line-height: 1.45;
+  font-weight: 700;
+}
+
+.help-text b{
+  font-weight: 950;
+  background: linear-gradient(90deg,#2f6bff 0%,#6a4cff 45%,#b35cff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Titre Réseaux : gradient */
+.social-title{
+  font-weight: 950;
+  margin: 0;
+  background: linear-gradient(90deg,#2f6bff 0%,#6a4cff 45%,#b35cff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Row social : mieux espacé */
+.social-row{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+}
+
+/* Boutons social : centrage corrigé + style TT */
+.social{
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+
+  background: rgba(255,255,255,.92);
+  border: 1px solid rgba(47,107,255,.16);
+  box-shadow: 0 10px 18px rgba(0,0,0,.06);
+
+  text-decoration:none;
+  transition: transform .15s ease, box-shadow .2s ease, border-color .2s ease, background .2s ease;
+}
+
+.social i{
+  font-size: 18px;
+  line-height: 1;
+  display:block;
+  background: linear-gradient(90deg,#2f6bff 0%,#6a4cff 45%,#b35cff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.social:hover{
+  transform: translateY(-2px);
+  background: linear-gradient(90deg,#2f6bff 0%,#6a4cff 45%,#b35cff 100%);
+  border-color: rgba(179,92,255,.25);
+  box-shadow: 0 14px 26px rgba(106,76,255,.16);
+}
+
+.social:hover i{
+  -webkit-text-fill-color: #ffffff;
+}
+
+/* FOOTER */
+.footer{
+ background: linear-gradient(80deg,
+    rgba(10,79,191,.75) 0%,
+    rgba(109,75,255,.75) 45%,
+    rgba(167,66,245,.75) 100%
+  );
+  color: rgba(255,255,255,.95);
+  padding: 2px 0;
+}
+.footer-inner{
+  display:flex;
+  justify-content:center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* RESPONSIVE */
+@media (max-width: 980px){
+  .hero-inner{
+    grid-template-columns: 1fr;
+  }
+  .hero-right{ justify-content:flex-start; }
+  .grid-3{ grid-template-columns: 1fr; }
+  .help-row{ grid-template-columns: 1fr; }
+
+  /* Sur mobile: petit ajustement du bouton fixed */
+  .hero-auth-fixed{
+    right: 16px;
+    top: 80px;
+  }
+}
+/* Pour le bouton dans le Hero */
+.hero-auth-rel {
+  position: relative;
+  display: inline-block;
+}
+
+.hero-auth-rel .hero-auth-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  z-index: 100; /* Assure la visibilité au-dessus des autres éléments */
+}
+
+/* On garde le fixed uniquement pour celui du haut */
+.hero-auth-fixed {
+  position: fixed;
+  top: 45px;
+  right: 12px;
+  z-index: 9999;
+}

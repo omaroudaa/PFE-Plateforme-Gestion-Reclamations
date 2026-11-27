@@ -1,0 +1,200 @@
+<!-- ── Header page ────────────────────────────────────── -->
+<div class="page-header">
+  <div class="page-header-left">
+    <div class="page-icon"><i class="bi bi-clock-history"></i></div>
+    <div>
+      <div class="page-title">Historique des échanges</div>
+      <div class="page-sub">Traçabilité complète des orientations et retours</div>
+    </div>
+  </div>
+  <button class="btn-refresh" (click)="loadInteractions()" [disabled]="loading">
+    <i class="bi" [ngClass]="loading ? 'bi-hourglass-split spin' : 'bi-arrow-clockwise'"></i>
+    Actualiser
+  </button>
+</div>
+
+<!-- ── Stats pills ─────────────────────────────────────── -->
+<div class="stats-row">
+  <div class="stat-card">
+    <div class="stat-icon orient"><i class="bi bi-send-fill"></i></div>
+    <div class="stat-body">
+      <div class="stat-value">{{ countOrientations }}</div>
+      <div class="stat-label">Orientations</div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon retour"><i class="bi bi-arrow-return-left"></i></div>
+    <div class="stat-body">
+      <div class="stat-value">{{ countRetours }}</div>
+      <div class="stat-label">Retours Manager</div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon total"><i class="bi bi-list-check"></i></div>
+    <div class="stat-body">
+      <div class="stat-value">{{ countTotal }}</div>
+      <div class="stat-label">Total échanges</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Filtres ─────────────────────────────────────────── -->
+<div class="filters-bar">
+
+  <!-- Recherche par référence -->
+  <div class="filter-search">
+    <i class="bi bi-search"></i>
+    <input type="text" placeholder="Référence réclamation…"
+           [(ngModel)]="searchRef" (ngModelChange)="page = 1" />
+    <span class="search-count" *ngIf="searchRef">{{ filtered.length }}</span>
+  </div>
+
+  <!-- Filtre type événement -->
+  <div class="filter-select">
+    <i class="bi bi-funnel"></i>
+    <select [(ngModel)]="filterEvent" (ngModelChange)="page = 1">
+      <option value="TOUS">Tous les types</option>
+      <option value="ORIENTATION">Orientation</option>
+      <option value="RETOUR_MANAGER">Retour Manager</option>
+    </select>
+  </div>
+
+  <!-- Filtre rôle auteur -->
+  <div class="filter-select">
+    <i class="bi bi-person"></i>
+    <select [(ngModel)]="filterAuteur" (ngModelChange)="page = 1">
+      <option value="TOUS">Tous les rôles</option>
+      <option value="MANAGER">Manager</option>
+      <option value="TECHNICIEN">Technicien</option>
+      <option value="COMMERCIAL">Commercial</option>
+    </select>
+  </div>
+
+  <!-- Filtre date début -->
+  <div class="filter-date">
+    <i class="bi bi-calendar3"></i>
+    <input type="date" [(ngModel)]="filterDateDeb" (ngModelChange)="page = 1"
+           placeholder="Date début" />
+  </div>
+
+  <!-- Filtre date fin -->
+  <div class="filter-date">
+    <i class="bi bi-calendar3"></i>
+    <input type="date" [(ngModel)]="filterDateFin" (ngModelChange)="page = 1"
+           placeholder="Date fin" />
+  </div>
+
+  <!-- Reset filtres -->
+  <button class="btn-reset" (click)="resetFiltres()"
+    *ngIf="searchRef || filterEvent !== 'TOUS' || filterAuteur !== 'TOUS' || filterDateDeb || filterDateFin">
+    <i class="bi bi-x-circle"></i> Réinitialiser
+  </button>
+
+</div>
+
+<!-- ── Loading ────────────────────────────────────────── -->
+<div class="loading-state" *ngIf="loading">
+  <i class="bi bi-hourglass-split spin"></i>
+  <span>Chargement des échanges…</span>
+</div>
+
+<!-- ── Table ──────────────────────────────────────────── -->
+<div class="table-wrapper" *ngIf="!loading">
+
+  <!-- Résultat vide -->
+  <div class="empty-state" *ngIf="filtered.length === 0">
+    <div class="empty-icon"><i class="bi bi-chat-square-dots"></i></div>
+    <div class="empty-title">Aucun échange trouvé</div>
+    <div class="empty-sub">Modifiez vos filtres ou attendez les premières orientations.</div>
+  </div>
+
+  <!-- Table des interactions -->
+  <table class="interactions-table" *ngIf="filtered.length > 0">
+    <thead>
+      <tr>
+        <th><i class="bi bi-hash"></i> Référence</th>
+        <th><i class="bi bi-tag"></i> Type</th>
+        <th><i class="bi bi-person"></i> Auteur</th>
+        <th><i class="bi bi-shield"></i> Rôle</th>
+        <th><i class="bi bi-chat-left-text"></i> Motif / Message</th>
+        <th><i class="bi bi-calendar3"></i> Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of paginated" class="table-row">
+
+        <!-- Référence réclamation -->
+        <td>
+          <span class="ref-chip">
+            <i class="bi bi-hash"></i>{{ item.referenceReclamation }}
+          </span>
+        </td>
+
+        <!-- Type d'événement -->
+        <td>
+          <span class="event-badge" [ngClass]="eventClass(item.eventType)">
+            <i class="bi" [ngClass]="eventIcon(item.eventType)"></i>
+            {{ eventLabel(item.eventType) }}
+          </span>
+        </td>
+
+        <!-- Nom de l'auteur -->
+        <td>
+          <div class="auteur-cell">
+            <div class="auteur-avatar" [ngClass]="auteurClass(item.auteurType)">
+              {{ item.auteurNom.charAt(0) }}
+            </div>
+            <div class="auteur-info">
+              <div class="auteur-nom">{{ item.auteurNom }}</div>
+              <div class="auteur-email">{{ item.auteurEmail }}</div>
+            </div>
+          </div>
+        </td>
+
+        <!-- Rôle -->
+        <td>
+          <span class="role-badge" [ngClass]="auteurClass(item.auteurType)">
+            {{ auteurLabel(item.auteurType) }}
+          </span>
+        </td>
+
+        <!-- Message / Motif -->
+        <td>
+          <div class="message-cell">{{ item.message }}</div>
+        </td>
+
+        <!-- Date -->
+        <td>
+          <div class="date-cell">
+            <span class="date-day">{{ item.date | date:'dd/MM/yyyy' }}</span>
+            <span class="date-time">{{ item.date | date:'HH:mm' }}</span>
+          </div>
+        </td>
+
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ── Pagination ──────────────────────────────────── -->
+  <div class="pagination" *ngIf="totalPages > 1">
+    <button class="pg-btn" (click)="goToPage(page - 1)" [disabled]="page === 1">
+      <i class="bi bi-chevron-left"></i>
+    </button>
+
+    <button class="pg-btn"
+      *ngFor="let p of pages"
+      [class.active]="p === page"
+      (click)="goToPage(p)">
+      {{ p }}
+    </button>
+
+    <button class="pg-btn" (click)="goToPage(page + 1)" [disabled]="page === totalPages">
+      <i class="bi bi-chevron-right"></i>
+    </button>
+
+    <span class="pg-info">
+      Page {{ page }} / {{ totalPages }} — {{ filtered.length }} résultats
+    </span>
+  </div>
+
+</div>

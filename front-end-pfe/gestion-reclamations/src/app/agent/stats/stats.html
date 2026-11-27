@@ -1,0 +1,58 @@
+<div style="display: flex; gap: 24px; justify-content: center; margin-top: 40px; padding: 0 20px; flex-wrap: wrap;">
+
+  <!-- BAR CHART -->
+  <div style="flex: 1; min-width: 700px; background: #fff; border-radius: 12px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+    <canvas
+      #barChart
+      baseChart
+      [data]="barChartData"
+      [options]="barChartOptions"
+      [type]="barChartType"
+      style="width: 100% !important; height: 400px !important;">
+    </canvas>
+  </div>
+
+  <!-- LINE CHART -->
+  <div style="flex: 1; min-width: 400px; background: #fff; border-radius: 12px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+
+    <!-- Sélecteur de période -->
+    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap;">
+      <label style="font-size: 14px; color: #555;">Période :</label>
+
+      <input
+        type="date"
+        [(ngModel)]="startDate"
+        (change)="onPeriodChange()"
+        style="border: 1px solid #ccc; border-radius: 8px; padding: 6px 10px; font-size: 13px; outline: none;">
+
+      <span style="font-size: 14px; color: #888;">→</span>
+
+      <input
+        type="date"
+        [(ngModel)]="endDate"
+        (change)="onPeriodChange()"
+        style="border: 1px solid #ccc; border-radius: 8px; padding: 6px 10px; font-size: 13px; outline: none;">
+
+      <!-- Raccourcis rapides -->
+      <select
+        (change)="onQuickSelect($event)"
+        style="border: 1px solid #ccc; border-radius: 8px; padding: 6px 10px; font-size: 13px; outline: none; cursor: pointer;">
+        <option value="">-- Raccourci --</option>
+        <option value="7">7 derniers jours</option>
+        <option value="14">14 derniers jours</option>
+        <option value="30">30 derniers jours</option>
+        <option value="90">3 derniers mois</option>
+      </select>
+    </div>
+
+    <canvas
+      #lineChart
+      baseChart
+      [data]="lineChartData"
+      [options]="lineChartOptions"
+      [type]="lineChartType"
+      style="width: 100% !important; height: 400px !important;">
+    </canvas>
+  </div>
+
+</div>

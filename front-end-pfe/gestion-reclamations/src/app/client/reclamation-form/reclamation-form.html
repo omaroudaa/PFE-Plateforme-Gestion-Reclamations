@@ -1,0 +1,110 @@
+<div class="tt-form-wrap">
+  <!-- Header -->
+  <div class="tt-form-head">
+    <div class="head-left">
+      <div class="head-icon">
+        <i class="bi bi-pencil-square"></i>
+      </div>
+      <div class="head-text">
+        <div class="head-title">Déposer une réclamation</div>
+        <div class="head-sub">
+          Remplissez les informations ci-dessous pour enregistrer votre réclamation.
+        </div>
+      </div>
+    </div>
+
+    <a class="tt-back" routerLink="/client-home">
+      <i class="bi bi-arrow-left"></i>
+      Retour
+    </a>
+  </div>
+
+  <!-- Card -->
+  <form class="tt-form-card" [formGroup]="form" (ngSubmit)="submit()">
+    <!-- Row 1 -->
+    <div class="tt-row">
+      <div class="tt-field">
+        <label class="tt-label">
+          Numéro concerné <span class="req">*</span>
+        </label>
+        <div class="tt-input">
+          <i class="bi bi-hash"></i>
+          <input
+            type="text"
+            formControlName="numeroConcerne"
+            placeholder="Saisir le numéro concerné par le problème ici"
+            [class.invalid]="submitted && f.numeroConcerne.invalid"
+            [(ngModel)] ='rec.num_concerne'
+          />
+        </div>
+        <div class="tt-error" *ngIf="submitted && f.numeroConcerne.invalid">
+          Le numéro concerné est obligatoire .
+        </div>
+      </div>
+
+      <div class="tt-field">
+        <label class="tt-label">
+          Numéro de contact <span class="req">*</span>
+        </label>
+        <div class="tt-input">
+          <i class="bi bi-phone"></i>
+          <input
+            type="text"
+            formControlName="numeroMobile"
+            placeholder="saisir votre numero mobile ici"
+            [class.invalid]="submitted && f.numeroMobile.invalid"
+            [(ngModel)] ='rec.num_mobile'
+          />
+        </div>
+        <div class="tt-error" *ngIf="submitted && f.numeroMobile.invalid">
+          Le numéro mobile est obligatoire.
+        </div>
+      </div>
+    </div>
+
+    <!-- Description -->
+    <div class="tt-field">
+      <label class="tt-label">
+        Description <span class="req">*</span>
+      </label>
+
+      <div class="tt-textarea">
+        <i class="bi bi-chat-left-text"></i>
+        <textarea
+          rows="5"
+          formControlName="description"
+          placeholder="Décrivez le problème : contexte, date/heure, message d’erreur, etc."
+          [class.invalid]="submitted && f.description.invalid"
+          [(ngModel)] ='rec.description'
+        ></textarea>
+      </div>
+
+      <div class="tt-hint">
+        Astuce : plus la description est précise, plus le traitement sera rapide.
+      </div>
+
+      <div class="tt-error" *ngIf="submitted && f.description.invalid">
+        La description est obligatoire.
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="tt-actions">
+      <button type="button" class="tt-btn ghost" (click)="cancel()" [disabled]="loading">
+        <i class="bi bi-x-circle"></i>
+        Annuler
+      </button>
+
+      <button type="submit" class="tt-btn primary" [disabled]="loading">
+        <ng-container *ngIf="!loading; else loader">
+          <i class="bi bi-send"></i>
+          Envoyer
+        </ng-container>
+        <ng-template #loader>
+          <span class="spinner"></span>
+          Envoi...
+        </ng-template>
+      </button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,84 @@
+<div class="page d-flex align-items-center justify-content-center">
+  <div class="card shadow-lg">
+
+    <!-- Bouton fermer -->
+    <button
+      type="button"
+      class="btn-close-custom"
+      aria-label="Fermer"
+      routerLink="/home"
+    >
+      <i class="bi bi-x-lg"></i>
+    </button>
+
+    <!-- Header -->
+    <div class="header">
+      <div class="brand">
+        <img
+          src="images/logo.png"
+          alt="Logo"
+          class="logo"
+        />
+
+        <div class="title">
+          <h1 class="m-0">Connexion</h1>
+          <p class="m-1">Saisissez votre numéro</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contenu -->
+    <div class="p-4 p-md-5">
+
+      <form (ngSubmit)="login()">
+
+        <!-- Numéro -->
+        <div class="mb-4">
+
+          <label class="form-label label">
+            Numéro de téléphone
+          </label>
+
+          <div class="input-group input-group-custom">
+
+            <span class="input-group-text addon">
+              <i class="bi bi-telephone"></i>
+            </span>
+
+            <input
+              maxlength="8"
+              name="numero"
+              type="tel"
+              class="form-control input"
+              placeholder="Tapez votre numéro"
+              required
+              pattern="^[0-9]{8}$"
+              [(ngModel)]="client.numero"
+            />
+
+          </div>
+
+          <small class="hint">
+            Un code OTP vous sera envoyé
+          </small>
+
+        </div>
+
+        <!-- Bouton -->
+        <button
+          type="submit"
+          class="btn btn-custom w-100 py-2"
+        >
+          Envoyer le code OTP
+        </button>
+
+        <!-- Message erreur -->
+        <span *ngIf="errorMsg" class="alert alert-danger d-block mt-3">
+          {{ errorMsg }}
+        </span>
+
+      </form>
+
+    </div>
+  </div>
+</div>

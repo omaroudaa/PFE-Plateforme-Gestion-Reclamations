@@ -1,0 +1,5 @@
+package com.backend.pfe.demo.doa.entities.Enums_reclamation;
+
+public enum Categories {
+   FACTURATION, SOLDE, DEBIT, EQUIPEMENT, INSTALLATION, RESEAU_MOBILE , FORFAIT , COPURE_INTERNET , ACTIVATION_SERVICE , DESACTIVATION_SERVICE , LIGNE_FIXE
+}

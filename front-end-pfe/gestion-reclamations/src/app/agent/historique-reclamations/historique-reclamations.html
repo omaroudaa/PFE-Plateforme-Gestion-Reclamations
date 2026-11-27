@@ -1,0 +1,339 @@
+<!-- ══ Page header ═══════════════════════════════════════════════════ -->
+<div class="page-header">
+  <div class="page-title">
+    <div class="page-icon"><i class="bi bi-clock-history"></i></div>
+    <div>
+      <h1>Historique des réclamations</h1>
+      <p>Consultez et gérez l'ensemble des réclamations traitées</p>
+    </div>
+  </div>
+  <div class="header-stats">
+    <div class="hstat">
+      <span class="hstat-val">{{ reclamations.length }}</span>
+      <span class="hstat-lbl">Total</span>
+    </div>
+    <div class="hstat-div"></div>
+    <div class="hstat">
+      <span class="hstat-val text-resolue">{{ countResolue }}</span>
+      <span class="hstat-lbl">Résolues</span>
+    </div>
+    <div class="hstat-div"></div>
+    <div class="hstat">
+      <span class="hstat-val text-cloture">{{ countCloture }}</span>
+      <span class="hstat-lbl">Clôturées</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ Toolbar ══════════════════════════════════════════════════════ -->
+<div class="toolbar">
+
+  <!-- Recherche -->
+  <div class="search-wrap">
+    <i class="bi bi-search"></i>
+    <input type="text" placeholder="Référence, client, email…" [(ngModel)]="q" (ngModelChange)="currentPage=1" />
+    <span class="search-count" *ngIf="q">{{ filtered.length }}</span>
+  </div>
+
+  <!-- Filtres -->
+  <div class="filters-row">
+
+    <div class="fchip" [class.fchip-on]="natureFilter !== 'TOUS'">
+      <i class="bi bi-broadcast"></i>
+      <select [(ngModel)]="natureFilter" (ngModelChange)="currentPage=1">
+        <option value="TOUS">Nature</option>
+        <option value="FIXE">FIXE</option>
+        <option value="MOBILE">MOBILE</option>
+      </select>
+    </div>
+
+    <div class="fchip" [class.fchip-on]="categoryFilter !== 'TOUS'">
+      <i class="bi bi-grid-3x3-gap"></i>
+      <select [(ngModel)]="categoryFilter" (ngModelChange)="currentPage=1">
+        <option value="TOUS">Catégorie</option>
+        <option value="FACTURATION">FACTURATION</option>
+        <option value="SOLDE">SOLDE</option>
+        <option value="DEBIT">DEBIT</option>
+        <option value="EQUIPEMENT">EQUIPEMENT</option>
+        <option value="INSTALLATION">INSTALLATION</option>
+        <option value="QUALITE_RESEAU_MOBILE">QUALITÉ RÉSEAU</option>
+        <option value="FORFAIT">FORFAIT</option>
+        <option value="COPURE_INTERNET">COUPURE INTERNET</option>
+      </select>
+    </div>
+
+    <div class="fchip" [class.fchip-on]="priorityFilter !== 'TOUS'">
+      <i class="bi bi-flag"></i>
+      <select [(ngModel)]="priorityFilter" (ngModelChange)="currentPage=1">
+        <option value="TOUS">Priorité</option>
+        <option value="HAUTE">HAUTE</option>
+        <option value="NORMALE">NORMALE</option>
+      </select>
+    </div>
+
+    <div class="fchip" [class.fchip-on]="statusFilter !== 'TOUS'">
+      <i class="bi bi-circle-half"></i>
+      <select [(ngModel)]="statusFilter" (ngModelChange)="currentPage=1">
+        <option value="TOUS">Statut</option>
+        <option value="ASSIGNE">ASSIGNÉ</option>
+        <option value="EN_COURS">EN COURS</option>
+        <option value="RESOLUE">RÉSOLUE</option>
+        <option value="CLOTURE">CLÔTURÉ</option>
+      </select>
+    </div>
+
+    <button class="reset-btn" *ngIf="activeFilterCount > 0" (click)="resetFilters()">
+      <i class="bi bi-x-circle"></i> Réinitialiser
+      <span class="reset-count">{{ activeFilterCount }}</span>
+    </button>
+  </div>
+  <div class="sort-date-wrap">
+  <i class="bi bi-calendar3"></i>
+  <select [(ngModel)]="dateSortOrder" (ngModelChange)="setDateSort($event)">
+    <option value="DESC">Plus récentes</option>
+    <option value="ASC">Plus anciennes</option>
+  </select>
+</div>
+</div>
+
+<!-- ══ Tableau ══════════════════════════════════════════════════════ -->
+<div class="table-card">
+
+  <div class="table-meta">
+    <span class="tm-count">
+      <i class="bi bi-list-ul"></i>
+      {{ filtered.length }} résultat(s) sur {{ reclamations.length }}
+    </span>
+  </div>
+
+  <div class="table-scroll">
+    <table class="hist-table">
+      <thead>
+        <tr>
+          <th class="th-sort" (click)="setSort('reference')">
+            Référence <i class="bi" [ngClass]="sortIcon('reference')"></i>
+          </th>
+          <th>Client</th>
+          <th class="th-sort" (click)="setSort('nature')">
+            Nature <i class="bi" [ngClass]="sortIcon('nature')"></i>
+          </th>
+          <th class="th-sort" (click)="setSort('categorie')">
+            Catégorie <i class="bi" [ngClass]="sortIcon('categorie')"></i>
+          </th>
+          <th class="th-sort" (click)="setSort('priorite')">
+            Priorité <i class="bi" [ngClass]="sortIcon('priorite')"></i>
+          </th>
+          <th class="th-sort" (click)="setSort('statut')">
+            Statut <i class="bi" [ngClass]="sortIcon('statut')"></i>
+          </th>
+          <th class="th-sort" (click)="setSort('date_creation')">
+            Date <i class="bi" [ngClass]="sortIcon('date_creation')"></i>
+          </th>
+          <th class="th-actions">Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let r of paginated"
+            class="hist-row"
+            [class.row-haute]="r.priorite === 'HAUTE'"
+        >
+
+          <!-- Référence -->
+          <td>
+            <div class="ref-cell">
+              <div class="ref-dot" [ngClass]="'dot-' + r.statut.toLowerCase()"></div>
+              <span class="mono">{{ r.reference }}</span>
+            </div>
+          </td>
+
+          <!-- Client -->
+          <td>
+            <div class="client-cell">
+              <div class="avatar-sm">{{ r.nom.charAt(0) }}{{ r.prenom.charAt(0) }}</div>
+              <div>
+                <div class="c-name">{{ r.nom }} {{ r.prenom }}</div>
+                <div class="c-sub">{{ r.num_mobile || r.num_concerne || '—' }}</div>
+              </div>
+            </div>
+          </td>
+
+          <!-- Nature -->
+          <td>
+            <span class="nature-chip">
+              <i class="bi" [ngClass]="r.nature === 'MOBILE' ? 'bi-phone' : 'bi-house-door'"></i>
+              {{ r.nature }}
+            </span>
+          </td>
+
+          <!-- Catégorie -->
+          <td>
+            <div class="cat-cell">
+              <i class="bi" [ngClass]="categoryIcon(r.categorie)"></i>
+              <span>{{ r.categorie }}</span>
+            </div>
+          </td>
+
+          <!-- Priorité -->
+          <td><span [class]="prioriteClass(r.priorite)">{{ r.priorite }}</span></td>
+
+          <!-- Statut -->
+          <td><span [class]="statusClass(r.statut)">{{ r.statut }}</span></td>
+
+          <!-- Date -->
+          <td class="mono date-cell">{{ r.date_creation | date:'dd/MM/yyyy' }}<br>
+            <span class="time-sub">{{ r.date_creation | date:'HH:mm' }}</span>
+          </td>
+
+          <!-- Actions -->
+          <td class="actions-cell">
+            <button class="act-btn view-btn" (click)="openDetails(r)" title="Voir le détail">
+              <i class="bi bi-eye"></i>
+            </button>
+            <button class="act-btn del-btn"  (click)="toDelete = r; deleteReclamation()" title="Supprimer">
+                <i class="bi bi-trash3"></i>
+            </button>
+          </td>
+        </tr>
+
+        <!-- Vide -->
+        <tr *ngIf="paginated.length === 0">
+          <td colspan="8" class="empty-row">
+            <div class="empty-inner">
+              <i class="bi bi-inbox"></i>
+              <span>Aucune réclamation ne correspond aux filtres.</span>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ── Pagination ──────────────────────────────────────── -->
+  <div class="pagination" *ngIf="totalPages > 1">
+    <button class="pg-btn" (click)="setPage(currentPage - 1)" [disabled]="currentPage === 1">
+      <i class="bi bi-chevron-left"></i>
+    </button>
+
+    <ng-container *ngFor="let p of pages">
+      <button
+        *ngIf="p === 1 || p === totalPages || (p >= currentPage - 1 && p <= currentPage + 1)"
+        class="pg-btn"
+        [class.pg-active]="p === currentPage"
+        (click)="setPage(p)">{{ p }}</button>
+      <span
+        *ngIf="(p === currentPage - 2 && p > 1) || (p === currentPage + 2 && p < totalPages)"
+        class="pg-dots">…</span>
+    </ng-container>
+
+    <button class="pg-btn" (click)="setPage(currentPage + 1)" [disabled]="currentPage === totalPages">
+      <i class="bi bi-chevron-right"></i>
+    </button>
+
+    <span class="pg-info">
+      Page {{ currentPage }} / {{ totalPages }}
+      &nbsp;·&nbsp; {{ filtered.length }} entrée(s)
+    </span>
+  </div>
+</div>
+
+<!-- Modal Détail -->
+<div class="modal-overlay" *ngIf="selected" (click)="closeDetails()">
+  <div class="modal-box">
+
+    <div class="modal-head">
+      <div class="modal-title">
+        <i class="bi bi-file-earmark-text"></i>
+        Détail — {{ selected.reference }}
+      </div>
+      <div class="modal-head-badges">
+        <span [class]="prioriteClass(selected.priorite)">{{ selected.priorite }}</span>
+        <span [class]="statusClass(selected.statut)">{{ selected.statut }}</span>
+      </div>
+      <button class="icon-x" (click)="closeDetails()"><i class="bi bi-x-lg"></i></button>
+    </div>
+
+    <div class="modal-body">
+
+      <!-- Bloc client -->
+      <div class="detail-section">
+        <div class="section-label"><i class="bi bi-person-circle"></i> Informations client</div>
+        <div class="detail-grid">
+          <div class="detail-item">
+            <span class="di-label">Nom complet</span>
+            <span class="di-value">{{ selected.nom }} {{ selected.prenom }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="di-label">Email</span>
+            <span class="di-value">{{ selected.email }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="di-label">Numéro</span>
+            <span class="di-value mono">{{ selected.num_mobile || selected.num_concerne || '—' }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="di-label">Adresse</span>
+            <span class="di-value">{{ selected.adresse || '—' }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bloc réclamation -->
+      <div class="detail-section">
+        <div class="section-label"><i class="bi bi-clipboard2-pulse"></i> Réclamation</div>
+        <div class="detail-grid">
+          <div class="detail-item">
+            <span class="di-label">Référence</span>
+            <span class="di-value mono">{{ selected.reference }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="di-label">Date création</span>
+            <span class="di-value mono">{{ selected.date_creation | date:'dd/MM/yyyy HH:mm' }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="di-label">Nature</span>
+            <span class="di-value">
+              <span class="nature-chip">
+                <i class="bi" [ngClass]="selected.nature === 'MOBILE' ? 'bi-phone' : 'bi-house-door'"></i>
+                {{ selected.nature }}
+              </span>
+            </span>
+          </div>
+          <div class="detail-item">
+            <span class="di-label">Catégorie</span>
+            <span class="di-value cat-cell">
+              <i class="bi" [ngClass]="categoryIcon(selected.categorie)"></i>
+              {{ selected.categorie }}
+            </span>
+          </div>
+        </div>
+        <div class="detail-item full">
+          <span class="di-label">Description</span>
+          <div class="di-text">{{ selected.description }}</div>
+        </div>
+      </div>
+
+      <!-- Bloc traitement -->
+      <div class="detail-section">
+        <div class="section-label"><i class="bi bi-headset"></i> Traitement agent</div>
+        <div class="detail-item full" *ngIf="selected.commentaire_ag; else noComment">
+          <span class="di-label">Commentaire agent</span>
+          <div class="di-text agent-comment">{{ selected.commentaire_ag }}</div>
+        </div>
+        <ng-template #noComment>
+          <p class="no-comment"><i class="bi bi-chat-left-dots"></i> Aucun commentaire agent enregistré.</p>
+        </ng-template>
+      </div>
+
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-ghost" (click)="closeDetails()">
+        <i class="bi bi-x"></i> Fermer
+      </button>
+       <button class="btn-danger-outline" (click)="deleteReclamation()" title="Supprimer">
+            <i class="bi bi-trash3"></i> Supprimer
+        </button>
+    </div>
+  </div>
+</div>

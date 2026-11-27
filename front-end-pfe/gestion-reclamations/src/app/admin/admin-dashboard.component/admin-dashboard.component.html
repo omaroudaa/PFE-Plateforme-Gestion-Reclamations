@@ -1,0 +1,114 @@
+<div class="tt-shell" [class.sidebar-collapsed]="!sidebarOpen">
+
+  <!-- Sidebar -->
+  <aside class="tt-sidebar">
+
+    <div class="tt-brand">
+      <div class="brand-left">
+        <div class="brand-badge"><img src="/images/logo.png" alt=""></div>
+        <div class="brand-text">
+          <div class="brand-title">Tunisie Telecom</div>
+          <div class="brand-sub">Espace Admin</div>
+        </div>
+      </div>
+      <button class="icon-btn" type="button" (click)="toggleSidebar()">
+        <i class="bi" [class.bi-list]="sidebarOpen" [class.bi-x-lg]="!sidebarOpen"></i>
+      </button>
+    </div>
+
+    <div class="tt-user">
+      <div class="avatar"><i class="bi bi-shield-lock"></i></div>
+      <div class="user-meta">
+        <div class="name">{{ fullName}}</div>
+        <div class="email">{{ AdminEmail}}</div>
+      </div>
+    </div>
+
+    <nav class="tt-nav">
+  <ng-container *ngFor="let item of nav">
+      <a
+      *ngIf="!item.superAdminOnly || authService.isSuperAdmin()"
+      class="tt-link"
+      [routerLink]="item.route"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: item.route === '/admin-home' }"
+      [class.is-action]="!item.route"
+      (click)="!item.route && logoutConfirm()"
+      role="button"
+    >
+      <i class="bi" [class]="item.icon"></i>
+      <span class="label">{{ item.label }}</span>
+    </a>
+  </ng-container>
+  </nav>
+
+    <div class="tt-sidebar-footer">
+      <div class="mini-info">
+        <span class="dot"></span>
+        Statut: <strong>actif</strong>
+      </div>
+      <div class="copyright">&copy; {{ year }} TT</div>
+    </div>
+
+  </aside>
+
+  <!-- Main -->
+  <main class="tt-main">
+
+    <header class="tt-topbar">
+      <div>
+        <div class="page-title">Dashboard Admin</div>
+        <div class="breadcrumbs">
+          <span>Accueil</span>
+          <i class="bi bi-chevron-right"></i>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="tt-pill" type="button" routerLink="/admin-home/stats">
+          <i class="bi bi-graph-up"></i> Statistiques
+        </button>
+        <button class="tt-pill danger" type="button" (click)="logoutConfirm()">
+          <i class="bi bi-box-arrow-right"></i> Déconnexion
+        </button>
+      </div>
+    </header>
+
+    <section class="tt-content">
+
+      <!-- KPIs permanents -->
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <div class="kpi-label">Clients</div>
+          <div class="kpi-value">{{ clients }}</div>
+          <div class="kpi-sub">nombre des clients actifs</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Agents</div>
+          <div class="kpi-value">{{ agents }}</div>
+          <div class="kpi-sub">nombre des clients actifs</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Réclamations</div>
+          <div class="kpi-value">{{ reclamations }}</div>
+          <div class="kpi-sub">nombre totale des reclamations</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">En cours</div>
+          <div class="kpi-value">{{ notCloturedReclamations }}</div>
+          <div class="kpi-sub"> de traitement</div>
+        </div>
+      </div>
+
+      <!-- Contenu dynamique -->
+      <router-outlet></router-outlet>
+
+    </section>
+  </main>
+
+</div>
+
+<footer class="tt-footer-full">
+  <div class="tt-footer-container">
+    &copy; {{ year }} Tunisie Telecom &mdash; Espace Admin
+  </div>
+</footer>

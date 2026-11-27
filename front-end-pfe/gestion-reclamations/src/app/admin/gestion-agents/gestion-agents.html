@@ -1,0 +1,429 @@
+<div class="toolbar">
+  <div class="search">
+    <i class="bi bi-search"></i>
+    <input [(ngModel)]="qAgents" placeholder="Rechercher (nom, email, CIN)..." />
+    <select [(ngModel)]="agentService">
+      <option value="TOUS">Service: Tous</option>
+      <option value="ULS">ULS</option>
+      <option value="UGS">UGS</option>
+      <option value="ROC">ROC</option>
+    </select>
+    <select [(ngModel)]="agentStatus">
+      <option value="TOUS">Statut: Tous</option>
+      <option value="ACTIF">Actif</option>
+      <option value="SUSPENDU">Suspendu</option>
+    </select>
+  </div>
+  <button class="primary" (click)="openCreateAgent()">
+    <i class="bi bi-person-plus"></i> Nouvel agent
+  </button>
+</div>
+
+<!-- TABLE -->
+<div class="card table-card">
+  <div class="card-head">
+    <div class="card-title">
+      <i class="bi bi-headset"></i> Comptes agents
+    </div>
+    <div class="card-sub">
+      {{ filteredAgents.length }} résultat(s)
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table class="tt-table">
+      <thead>
+        <tr>
+          <th>Identifiant</th>
+          <th>Nom</th>
+          <th>Email</th>
+          <th>CIN</th>
+          <th>Service</th>
+          <th>Statut</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let a of filteredAgents">
+          <td class="mono">{{ a.id }}</td>
+          <td class="t-strong">{{ a.nom }} {{ a.prenom }}</td>
+          <td class="mono">{{ a.email }}</td>
+          <td class="mono">{{ a.cin }}</td>
+          <td><span class="tag">{{ a.service_concerne }}</span></td>
+          <td>
+            <span class="badge"
+              [class.b-ok]="a.statut === 'ACTIF'"
+              [class.b-warn]="a.statut === 'SUSPENDU'">
+              {{ a.statut }}
+            </span>
+          </td>
+          <td class="actions">
+            <button class="mini-btn" (click)="openEditAgent(a)">
+              <i class="bi bi-pencil"></i>
+            </button>
+            <button class="mini-btn danger" (click)="deleteAgent(a)">
+              <i class="bi bi-trash"></i>
+            </button>
+          </td>
+        </tr>
+        <tr *ngIf="filteredAgents.length === 0">
+          <td colspan="7" class="empty">Aucun agent trouvé.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<!-- ===================== -->
+<!-- MODAL CRÉER           -->
+<!-- ===================== -->
+<div class="tt-modal-backdrop" *ngIf="agentModalOpen && !editingAgent">
+  <div class="tt-modal">
+
+    <div class="tt-modal-head">
+      <div class="tt-modal-title">
+        <i class="bi bi-person-plus"></i> Nouvel agent
+      </div>
+      <button class="tt-modal-close" (click)="closeModal()">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <div class="tt-modal-body">
+      <form #createForm="ngForm">
+
+        <!-- ID -->
+        <div class="tt-col">
+          <label>Identifiant</label>
+          <input
+            [(ngModel)]="agentForm.id"
+            name="id"
+            required
+            #id="ngModel"
+          />
+          <small class="error" *ngIf="id.invalid && id.touched">
+            Identifiant obligatoire
+          </small>
+        </div>
+
+        <!-- NOM + PRENOM -->
+        <div class="tt-row">
+          <div class="tt-col">
+            <label>Nom</label>
+            <input
+              [(ngModel)]="agentForm.nom"
+              name="nom"
+              required
+              minlength="2"
+              #nom="ngModel"
+            />
+            <small class="error" *ngIf="nom.invalid && nom.touched">
+              Nom obligatoire (min 2 caractères)
+            </small>
+          </div>
+          <div class="tt-col">
+            <label>Prénom</label>
+            <input
+              [(ngModel)]="agentForm.prenom"
+              name="prenom"
+              required
+              minlength="2"
+              #prenom="ngModel"
+            />
+            <small class="error" *ngIf="prenom.invalid && prenom.touched">
+              Prénom obligatoire (min 2 caractères)
+            </small>
+          </div>
+        </div>
+
+        <!-- EMAIL -->
+        <div class="tt-col">
+          <label>Email</label>
+          <input
+            [(ngModel)]="agentForm.email"
+            name="email"
+            required
+            type="email"
+            #email="ngModel"
+          />
+          <small class="error" *ngIf="email.invalid && email.touched">
+            Email invalide
+          </small>
+        </div>
+
+        <!-- CIN + PASSWORD -->
+        <div class="tt-row">
+          <div class="tt-col">
+            <label>CIN</label>
+            <input
+              [(ngModel)]="agentForm.cin"
+              name="cin"
+              required
+              pattern="^[0-9]{8}$"
+              #cin="ngModel"
+            />
+            <small class="error" *ngIf="cin.invalid && cin.touched">
+              CIN doit contenir 8 chiffres
+            </small>
+          </div>
+          <div class="tt-col">
+            <label>Mot de passe</label>
+            <input
+              [(ngModel)]="agentForm.password"
+              name="password"
+              required
+              minlength="6"
+              type="password"
+              #password="ngModel"
+            />
+            <small class="error" *ngIf="password.invalid && password.touched">
+              Mot de passe min 6 caractères
+            </small>
+          </div>
+        </div>
+
+        <!-- SERVICE + STATUT -->
+        <div class="tt-row">
+          <div class="tt-col">
+            <label>Service</label>
+            <select
+              [(ngModel)]="agentForm.service_concerne"
+              name="service_concerne"
+              required
+              #service="ngModel"
+            >
+              <option value="">-- Choisir --</option>
+              <option value="ULS">ULS</option>
+              <option value="UGS">UGS</option>
+              <option value="ROC">ROC</option>
+            </select>
+            <small class="error" *ngIf="service.invalid && service.touched">
+              Service obligatoire
+            </small>
+          </div>
+          <div class="tt-col">
+            <label>Statut</label>
+            <select
+              [(ngModel)]="agentForm.statut"
+              name="statut"
+              required
+              #statut="ngModel"
+            >
+              <option value="">-- Choisir --</option>
+              <option value="ACTIF">ACTIF</option>
+              <option value="SUSPENDU">SUSPENDU</option>
+            </select>
+            <small class="error" *ngIf="statut.invalid && statut.touched">
+              Statut obligatoire
+            </small>
+          </div>
+        </div>
+
+        <!-- BUTTONS -->
+        <div class="tt-modal-foot">
+          <button type="button" class="ghost" (click)="closeModal()">
+            Annuler
+          </button>
+          <button
+            type="button"
+            class="primary"
+            (click)="createAgent()"
+            [disabled]="!createForm.valid"
+          >
+            <i class="bi bi-person-plus"></i> Créer
+          </button>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ===================== -->
+<!-- MODAL MODIFIER        -->
+<!-- ===================== -->
+<div class="tt-modal-backdrop" *ngIf="agentModalOpen && editingAgent">
+  <div class="tt-modal">
+
+    <div class="tt-modal-head">
+      <div class="tt-modal-title">
+        <i class="bi bi-pencil-square"></i> Modifier agent
+      </div>
+      <button class="tt-modal-close" (click)="closeModal()">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <div class="tt-modal-body">
+      <form #editForm="ngForm">
+
+        <!-- ID (lecture seule en édition) -->
+        <div class="tt-col">
+          <label>Identifiant</label>
+          <input
+            [(ngModel)]="agentForm.id"
+            name="id"
+            required
+            readonly
+            style="opacity:.6; cursor:not-allowed;"
+            #idEdit="ngModel"
+          />
+        </div>
+
+        <!-- NOM + PRENOM -->
+        <div class="tt-row">
+          <div class="tt-col">
+            <label>Nom</label>
+            <input
+              [(ngModel)]="agentForm.nom"
+              name="nom"
+              required
+              minlength="2"
+              #nomEdit="ngModel"
+            />
+            <small class="error" *ngIf="nomEdit.invalid && nomEdit.touched">
+              Nom obligatoire (min 2 caractères)
+            </small>
+          </div>
+          <div class="tt-col">
+            <label>Prénom</label>
+            <input
+              [(ngModel)]="agentForm.prenom"
+              name="prenom"
+              required
+              minlength="2"
+              #prenomEdit="ngModel"
+            />
+            <small class="error" *ngIf="prenomEdit.invalid && prenomEdit.touched">
+              Prénom obligatoire (min 2 caractères)
+            </small>
+          </div>
+        </div>
+
+        <!-- EMAIL -->
+        <div class="tt-col">
+          <label>Email</label>
+          <input
+            [(ngModel)]="agentForm.email"
+            name="email"
+            required
+            type="email"
+            #emailEdit="ngModel"
+          />
+          <small class="error" *ngIf="emailEdit.invalid && emailEdit.touched">
+            Email invalide
+          </small>
+        </div>
+
+        <!-- CIN -->
+        <div class="tt-col">
+          <label>CIN</label>
+          <input
+            [(ngModel)]="agentForm.cin"
+            name="cin"
+            required
+            pattern="^[0-9]{8}$"
+            #cinEdit="ngModel"
+          />
+          <small class="error" *ngIf="cinEdit.invalid && cinEdit.touched">
+            CIN doit contenir 8 chiffres
+          </small>
+        </div>
+
+        <!-- SERVICE + STATUT -->
+        <div class="tt-row">
+          <div class="tt-col">
+            <label>Service</label>
+            <select
+              [(ngModel)]="agentForm.service_concerne"
+              name="service_concerne"
+              required
+              #serviceEdit="ngModel"
+            >
+              <option value="">-- Choisir --</option>
+              <option value="ULS">ULS</option>
+              <option value="UGS">UGS</option>
+              <option value="ROC">ROC</option>
+            </select>
+            <small class="error" *ngIf="serviceEdit.invalid && serviceEdit.touched">
+              Service obligatoire
+            </small>
+          </div>
+          <div class="tt-col">
+            <label>Statut</label>
+            <select
+              [(ngModel)]="agentForm.statut"
+              name="statut"
+              required
+              #statutEdit="ngModel"
+            >
+              <option value="">-- Choisir --</option>
+              <option value="ACTIF">ACTIF</option>
+              <option value="SUSPENDU">SUSPENDU</option>
+            </select>
+            <small class="error" *ngIf="statutEdit.invalid && statutEdit.touched">
+              Statut obligatoire
+            </small>
+          </div>
+        </div>
+
+        <!-- SÉPARATEUR MOT DE PASSE -->
+        <div class="tt-divider">
+          <span>Changer le mot de passe</span>
+        </div>
+
+        <!-- ANCIEN MDP + NOUVEAU MDP -->
+        <div class="tt-row">
+          <div class="tt-col">
+            <label>Ancien mot de passe</label>
+            <div class="input-eye">
+              <input
+                [(ngModel)]="agentForm.oldPassword"
+                name="oldPassword"
+                minlength="6"
+                #oldPassword="ngModel"
+              />
+            </div>
+            <small class="error" *ngIf="oldPassword.invalid && oldPassword.touched">
+              Min 6 caractères
+            </small>
+          </div>
+          <div class="tt-col">
+            <label>Nouveau mot de passe</label>
+            <div class="input-eye">
+              <input
+                [(ngModel)]="agentForm.newPassword"
+                name="newPassword"
+                minlength="6"
+                #newPassword="ngModel"
+              />
+            </div>
+            <small class="error" *ngIf="newPassword.invalid && newPassword.touched">
+              Min 6 caractères
+            </small>
+          </div>
+        </div>
+
+        <!-- BUTTONS -->
+        <div class="tt-modal-foot">
+          <button type="button" class="ghost" (click)="closeModal()">
+            Annuler
+          </button>
+          <button
+            type="button"
+            class="primary"
+            (click)="updateAgent()"
+            [disabled]="!editForm.valid"
+          >
+            <i class="bi bi-floppy"></i> Enregistrer
+          </button>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+</div>

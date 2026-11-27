@@ -1,0 +1,112 @@
+<div class="profile-container">
+
+  <div class="profile-card">
+
+    <div class="profile-header">
+
+      <i class="bi bi-person-circle avatar"></i>
+
+      <div>
+        <h4>{{client.nom}} {{client.prenom}}</h4>
+        <span class="contract">Contrat #{{client.numero}}</span>
+      </div>
+
+    </div>
+
+    <div class="profile-body">
+
+      <div class="info-row">
+        <i class="bi bi-person"></i>
+        <span class="label">Nom</span>
+        <span class="value">{{client.nom}}</span>
+      </div>
+
+      <div class="info-row">
+        <i class="bi bi-person-fill"></i>
+        <span class="label">Prenom</span>
+        <span class="value">{{client.prenom}}</span>
+      </div>
+
+      <div class="info-row">
+        <i class="bi bi-envelope"></i>
+        <span class="label">Email</span>
+        <span class="value">{{client.email}}</span>
+      </div>
+
+      <div class="info-row">
+        <i class="bi bi-geo-alt"></i>
+        <span class="label">Adresse</span>
+        <span class="value">{{client.adresse}}</span>
+      </div>
+
+      <div class="info-row">
+        <i class="bi bi-calendar"></i>
+        <span class="label">Age</span>
+        <span class="value">{{client.age}}</span>
+      </div>
+
+      <div class="info-row">
+        <i class="bi bi-credit-card"></i>
+        <span class="label">CIN</span>
+        <span class="value">{{client.cin}}</span>
+      </div>
+
+    </div>
+
+    <div class="profile-footer">
+
+      <button class="btn-edit" (click)="openEditModal()">
+        <i class="bi bi-pencil-square"></i>
+        Modifier profil
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- POPUP EDIT PROFILE -->
+
+<div class="modal-overlay" *ngIf="showEditModal">
+
+  <div class="modal-card">
+
+    <div class="modal-header">
+      <h5><i class="bi bi-pencil-square"></i> Modifier Profil</h5>
+      <button class="close-btn" (click)="closeModal()">×</button>
+    </div>
+
+    <div class="modal-body">
+
+      <label>Nom</label>
+      <input type="text" [(ngModel)]="selectedClient.nom">
+
+      <label>Prénom</label>
+      <input type="text" [(ngModel)]="selectedClient.prenom">
+
+      <label>Email</label>
+      <input type="email" [(ngModel)]="selectedClient.email">
+
+      <label>Adresse</label>
+      <input type="text" [(ngModel)]="selectedClient.adresse">
+
+      <label>Age</label>
+      <input type="number" [(ngModel)]="selectedClient.age">
+
+    </div>
+
+    <div class="modal-footer">
+
+      <button class="btn-cancel" (click)="closeModal()">Annuler</button>
+
+      <button class="btn-save" (click)="saveProfile()">
+        Valider
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

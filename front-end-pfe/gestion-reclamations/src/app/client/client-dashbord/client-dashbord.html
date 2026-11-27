@@ -1,0 +1,128 @@
+<div class="tt-layout">
+
+  <div class="tt-shell" [class.sidebar-collapsed]="!sidebarOpen">
+
+    <!-- SIDEBAR -->
+    <aside class="tt-sidebar">
+      <div class="tt-brand">
+        <div class="brand-left">
+          <div class="brand-badge"><img src="/images/logo.png" alt="logo tt"></div>
+          <div class="brand-text">
+            <div class="brand-title">Tunisie Telecom</div>
+            <div class="brand-sub">Espace Client</div>
+          </div>
+        </div>
+
+        <button class="icon-btn" (click)="toggleSidebar()">
+          <i class="bi" [class.bi-list]="sidebarOpen" [class.bi-x-lg]="!sidebarOpen"></i>
+        </button>
+      </div>
+
+      <div class="tt-user">
+        <div class="avatar">
+          <i class="bi bi-person-fill"></i>
+        </div>
+        <div class="user-meta">
+          <div class="name">{{fullName}}</div>
+        </div>
+      </div>
+
+      <nav class="tt-nav">
+        <a *ngFor="let item of nav"
+           class="tt-link"
+           [routerLink]="item.route || null"
+           routerLinkActive="active"
+           (click)="onNavClick(item)">
+          <i class="bi" [class]="item.icon"></i>
+          <span class="label">{{ item.label }}</span>
+        </a>
+      </nav>
+      <div class="tt-sidebar-footer">
+        <div class="mini-info">
+          <span class="dot"></span>
+          Statut: <strong>actif</strong>
+        </div>
+        <div class="copyright">© {{ year }} TT</div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="tt-main">
+
+      <!-- LAYOUT AVEC CHAT -->
+      <div class="tt-body" [class.chat-open]="chatOpen">
+
+        <!-- PAGE -->
+        <div class="tt-page">
+
+          <!-- TOPBAR -->
+          <header class="tt-topbar">
+            <div>
+              <div class="page-title">Dashboard Client</div>
+              <div class="breadcrumbs">
+                <span>Accueil</span>
+                <i class="bi bi-chevron-right"></i>
+                <span>Espace Client</span>
+              </div>
+            </div>
+
+            <div class="top-actions">
+              <button class="tt-pill" (click)="openChat()">
+                <i class="bi bi-robot"></i>
+                Assistance
+              </button>
+
+              <button class="tt-pill danger" (click)="logout()">
+                <i class="bi bi-box-arrow-right"></i>
+                Déconnexion
+              </button>
+            </div>
+          </header>
+
+          <!-- CONTENT -->
+          <section class="tt-content">
+
+            <div class="tt-section-title">
+              <h3>Actions rapides</h3>
+              <span>Accès direct aux fonctionnalités principales</span>
+            </div>
+
+            <div class="tt-grid">
+              <a class="tt-card" *ngFor="let q of quickActions" [routerLink]="q.route" (click)="handleAction(q)">
+                <div class="card-icon">
+                  <i class="bi" [class]="q.icon"></i>
+                </div>
+                <div class="card-body">
+                  <div class="card-title">{{ q.title }}</div>
+                  <div class="card-desc">{{ q.desc }}</div>
+                </div>
+                <div class="card-arrow">
+                  <i class="bi bi-arrow-right"></i>
+                </div>
+              </a>    
+            </div>
+
+            <div class="tt-outlet">
+              <router-outlet></router-outlet>
+            </div>
+
+          </section>
+        </div>
+
+        <!-- CHATBOT PANEL -->
+        <div class="tt-chat-panel" *ngIf="chatOpen">
+          <app-chatbot (close)="chatOpen = false"></app-chatbot>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="tt-footer-full">
+    <div class="tt-footer-container">
+      © 2026 Tunisie Telecom — Espace Client
+    </div>
+  </footer>
+
+</div>

@@ -1,0 +1,176 @@
+<!-- NAVBAR (sans menu) -->
+<header class="topbar">
+  <div class="container topbar-inner">
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+
+  <!-- ✅ Bouton hors du cadre + fixed -->
+  <div class="hero-auth-fixed" (click)="$event.stopPropagation()">
+    <div class="hero-auth-dropdown">
+
+      <button
+        type="button"
+        class="hero-auth-btn"
+        (click)="toggleAuthMenu()"
+        aria-haspopup="menu"
+        [attr.aria-expanded]="authMenuOpen"
+      >
+        <i class="bi bi-box-arrow-in-right"></i>
+        <span>S'authentifier</span>
+        <i class="bi bi-chevron-down chevron" [class.rot]="authMenuOpen"></i>
+      </button>
+
+      <div class="hero-auth-menu" *ngIf="authMenuOpen" role="menu">
+        <a routerLink="/login"
+           class="hero-auth-item"
+           (click)="closeAuthMenu()"
+           role="menuitem">
+          <i class="bi bi-person"></i>
+          Client
+        </a>
+
+        <a routerLink="/loginadmn"
+           class="hero-auth-item"
+           (click)="closeAuthMenu()"
+           role="menuitem">
+          <i class="bi bi-headset"></i>
+          Agent / Admin
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ✅ Le cadre (box) -->
+  <div class="container hero-inner">
+
+    <div class="hero-left">
+      <h1 class="hero-title">Assistance</h1>
+
+      <p class="hero-subtitle">
+        Une plateforme moderne pour faciliter le suivi des demandes,
+        améliorer la qualité de service et renforcer la satisfaction client.
+      </p>
+
+      <div class="hero-actions">
+        <a routerLink="/login" class="btn-main">Se connecter</a>
+        <a routerLink="/loginadmn" class="btn-outline">Se connecter en tant qu'admin</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <img src="images/assistant.png" alt="Assistance" class="hero-img" />
+    </div>
+
+  </div>
+
+</section>
+
+<!-- SECTION ENTREPRISE -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>Vers une Expérience Connectée et Innovante</h2>
+
+      <p>
+        Grâce à la modernisation continue de son infrastructure
+        et à la digitalisation de ses services, Tunisie Telecom
+        accompagne ses clients vers une expérience connectée,
+        simple et efficace.
+      </p>
+    </div>
+
+    <div class="grid-3">
+      <div class="info-card info-card--blue">
+        <div class="icon-badge icon-badge--blue">
+          <i class="bi bi-broadcast-pin"></i>
+        </div>
+        <h3>Qualité & Performance réseau</h3>
+        <p>
+          Supervision 24/7, interventions rapides et amélioration de la couverture
+          (Fixe, Mobile, Internet).
+        </p>
+      </div>
+
+      <div class="info-card info-card--purple">
+        <div class="icon-badge icon-badge--purple">
+          <i class="bi bi-emoji-smile"></i>
+        </div>
+        <h3>Satisfaction & Relation client</h3>
+        <p>
+          Suivi transparent des demandes et traitement structuré des réclamations
+          pour réduire les délais.
+        </p>
+      </div>
+
+      <div class="info-card info-card--mauve">
+        <div class="icon-badge icon-badge--mauve">
+          <i class="bi bi-lightning-charge"></i>
+        </div>
+        <h3>Innovation & Technologies</h3>
+        <p>
+          Fibre, 4G/5G et digitalisation des services pour s’adapter aux tendances
+          technologiques.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HELP -->
+<section class="help">
+  <div class="container">
+    <h2 class="help-title">Besoin plus d'aide ?</h2>
+
+    <div class="help-row">
+      <div class="help-item">
+        <div class="help-icon"><i class="bi bi-telephone"></i></div>
+        <div class="help-text">
+          Appeler le <b>1298</b> ou le <b>71001298</b>
+        </div>
+      </div>
+
+      <a class="help-item"
+   href="https://m.me/TunisieTelecom"
+   target="_blank">
+
+  <div class="help-icon">
+    <i class="bi bi-chat-dots"></i>
+  </div>
+
+  <div class="help-text">
+    Nous contacter sur <b>Messenger</b>
+  </div>
+</a>
+
+      <div class="help-item">
+        <div class="help-icon"><i class="bi bi-geo-alt"></i></div>
+        <div class="help-text">
+          Rendez-vous vers <b>L'espace TT</b> le plus proche de vous
+        </div>
+      </div>
+
+      <div class="help-social">
+        <div class="social-title">Réseaux sociaux</div>
+
+        <div class="social-row">
+          <a class="social" href="https://www.facebook.com/TunisieTelecom " aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a class="social" href="https://www.instagram.com/tunisietelecom/" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a class="social" href="https://www.youtube.com/@groupeTT/" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          <a class="social" href="https://www.tiktok.com/@tunisie.telecom/" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+          <a class="social" href="https://x.com/_TunisieTelecom/" aria-label="X"><i class="bi bi-twitter-x"></i></a>
+          <a class="social" href="https://www.linkedin.com/company/tunisie-t-l-com/" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>© 2026 Tunisie Telecom — Projet PFE Gestion des Réclamations</span>
+  </div>
+</footer>
